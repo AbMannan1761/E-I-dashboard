@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="bn">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,7 +12,9 @@
   <link rel="apple-touch-icon" href="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
     :root {
@@ -27,10 +30,10 @@
       --accent-amber: #d97706;
     }
 
-    * { 
-      box-sizing: border-box; 
-      margin: 0; 
-      padding: 0; 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
     html {
@@ -41,7 +44,7 @@
     body {
       font-family: 'Plus Jakarta Sans', 'Hind Siliguri', system-ui, -apple-system, sans-serif;
       background: #f8fafc;
-      background-image: 
+      background-image:
         radial-gradient(at 0% 0%, rgba(0, 106, 78, 0.05) 0px, transparent 50%),
         radial-gradient(at 100% 100%, rgba(14, 116, 144, 0.04) 0px, transparent 50%),
         linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
@@ -59,7 +62,7 @@
     /* Header */
     header {
       background: linear-gradient(135deg, rgba(0, 70, 50, 0.92) 0%, rgba(0, 35, 25, 0.96) 100%),
-                  url('banner%201.jpg') center center / cover no-repeat;
+        url('banner%201.jpg') center center / cover no-repeat;
       color: #fff;
       padding: clamp(0.45rem, 1vw, 0.7rem) clamp(1rem, 3.5vw, 2.25rem);
       padding-top: calc(clamp(0.45rem, 1vw, 0.7rem) + env(safe-area-inset-top, 0px));
@@ -118,14 +121,18 @@
         transform: translate(-58px, -58px) rotate(45deg);
         opacity: 0;
       }
+
       8% {
         opacity: 1;
       }
+
       38% {
         transform: translate(58px, 58px) rotate(45deg);
         opacity: 1;
       }
-      45%, 100% {
+
+      45%,
+      100% {
         transform: translate(58px, 58px) rotate(45deg);
         opacity: 0;
       }
@@ -193,10 +200,21 @@
       letter-spacing: 0.03em;
     }
 
-    .role-badge.admin { background: #f59e0b; }
-    .role-badge.director { background: #3b82f6; }
-    .role-badge.officer { background: #10b981; }
-    .role-badge.viewer { background: #6b7280; }
+    .role-badge.admin {
+      background: #f59e0b;
+    }
+
+    .role-badge.director {
+      background: #3b82f6;
+    }
+
+    .role-badge.officer {
+      background: #10b981;
+    }
+
+    .role-badge.viewer {
+      background: #6b7280;
+    }
 
     .btn-header {
       background: rgba(255, 255, 255, 0.14);
@@ -337,13 +355,33 @@
     }
 
     /* Card Themes */
-    .card-navy::before   { background: linear-gradient(90deg, #1e3a8a, #3b82f6); }
-    .card-cyan::before   { background: linear-gradient(90deg, #0e7490, #06b6d4); }
-    .card-red::before    { background: linear-gradient(90deg, #b91c1c, #ef4444); }
-    .card-green::before  { background: linear-gradient(90deg, #047857, #10b981); }
-    .card-amber::before  { background: linear-gradient(90deg, #b45309, #f59e0b); }
-    .card-purple::before { background: linear-gradient(90deg, #6d28d9, #8b5cf6); }
-    .card-indigo::before { background: linear-gradient(90deg, #3730a3, #6366f1); }
+    .card-navy::before {
+      background: linear-gradient(90deg, #1e3a8a, #3b82f6);
+    }
+
+    .card-cyan::before {
+      background: linear-gradient(90deg, #0e7490, #06b6d4);
+    }
+
+    .card-red::before {
+      background: linear-gradient(90deg, #b91c1c, #ef4444);
+    }
+
+    .card-green::before {
+      background: linear-gradient(90deg, #047857, #10b981);
+    }
+
+    .card-amber::before {
+      background: linear-gradient(90deg, #b45309, #f59e0b);
+    }
+
+    .card-purple::before {
+      background: linear-gradient(90deg, #6d28d9, #8b5cf6);
+    }
+
+    .card-indigo::before {
+      background: linear-gradient(90deg, #3730a3, #6366f1);
+    }
 
     /* Top Row */
     .card-top {
@@ -372,13 +410,33 @@
       transform: scale(1.06);
     }
 
-    .c-navy   { background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); }
-    .c-cyan   { background: linear-gradient(135deg, #0e7490 0%, #0891b2 100%); }
-    .c-red    { background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%); }
-    .c-green  { background: linear-gradient(135deg, #047857 0%, #059669 100%); }
-    .c-amber  { background: linear-gradient(135deg, #b45309 0%, #d97706 100%); }
-    .c-purple { background: linear-gradient(135deg, #6d28d9 0%, #7c3aed 100%); }
-    .c-indigo { background: linear-gradient(135deg, #3730a3 0%, #4f46e5 100%); }
+    .c-navy {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    }
+
+    .c-cyan {
+      background: linear-gradient(135deg, #0e7490 0%, #0891b2 100%);
+    }
+
+    .c-red {
+      background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);
+    }
+
+    .c-green {
+      background: linear-gradient(135deg, #047857 0%, #059669 100%);
+    }
+
+    .c-amber {
+      background: linear-gradient(135deg, #b45309 0%, #d97706 100%);
+    }
+
+    .c-purple {
+      background: linear-gradient(135deg, #6d28d9 0%, #7c3aed 100%);
+    }
+
+    .c-indigo {
+      background: linear-gradient(135deg, #3730a3 0%, #4f46e5 100%);
+    }
 
     /* Tags / Badges */
     .tag {
@@ -395,14 +453,53 @@
       flex-shrink: 0;
     }
 
-    .t-bl { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
-    .t-tl { background: #ecfeff; color: #0e7490; border: 1px solid #a5f3fc; }
-    .t-rd { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
-    .t-gy { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
-    .t-gr { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
-    .t-am { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
-    .t-pr { background: #f5f3ff; color: #6d28d9; border: 1px solid #ddd6fe; }
-    .t-in { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; }
+    .t-bl {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+
+    .t-tl {
+      background: #ecfeff;
+      color: #0e7490;
+      border: 1px solid #a5f3fc;
+    }
+
+    .t-rd {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+    }
+
+    .t-gy {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+    }
+
+    .t-gr {
+      background: #f0fdf4;
+      color: #15803d;
+      border: 1px solid #bbf7d0;
+    }
+
+    .t-am {
+      background: #fffbeb;
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+
+    .t-pr {
+      background: #f5f3ff;
+      color: #6d28d9;
+      border: 1px solid #ddd6fe;
+    }
+
+    .t-in {
+      background: #eef2ff;
+      color: #3730a3;
+      border: 1px solid #c7d2fe;
+    }
 
     /* Content Area */
     .card-body {
@@ -904,13 +1001,25 @@
 
     /* Animations */
     @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
     }
 
     @keyframes zoomIn {
-      from { opacity: 0; transform: scale(0.95); }
-      to { opacity: 1; transform: scale(1); }
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
     }
 
     /* Responsive Breakpoints */
@@ -955,897 +1064,920 @@
     }
   </style>
 </head>
+
 <body>
 
-<!-- Header -->
-<header>
-  <div class="header-container">
-    <div class="header-brand">
-      <div class="brand-icon-box">
-        <svg viewBox="0 0 48 52" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="E&amp;I Logo">
-          <defs>
-            <clipPath id="shieldClip">
-              <path d="M24 3L43 10.5V24.5C43 36.8 34.8 45.8 24 49.5C13.2 45.8 5 36.8 5 24.5V10.5L24 3Z"/>
-            </clipPath>
-            <linearGradient id="shieldBorderRoyal" x1="5" y1="3" x2="43" y2="49.5" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#ffffff"/>
-              <stop offset="45%" stop-color="#e2e8f0"/>
-              <stop offset="75%" stop-color="#fde68a"/>
-              <stop offset="100%" stop-color="#ffffff"/>
-            </linearGradient>
-            <linearGradient id="shieldFillRoyal" x1="5" y1="3" x2="43" y2="49.5" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="rgba(255, 255, 255, 0.24)"/>
-              <stop offset="55%" stop-color="rgba(0, 80, 59, 0.28)"/>
-              <stop offset="100%" stop-color="rgba(0, 28, 20, 0.45)"/>
-            </linearGradient>
-            <linearGradient id="royalLightSweep" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="rgba(255, 255, 255, 0)"/>
-              <stop offset="35%" stop-color="rgba(255, 255, 255, 0.18)"/>
-              <stop offset="50%" stop-color="rgba(255, 251, 235, 0.78)"/>
-              <stop offset="65%" stop-color="rgba(255, 255, 255, 0.18)"/>
-              <stop offset="100%" stop-color="rgba(255, 255, 255, 0)"/>
-            </linearGradient>
-          </defs>
-          <!-- 3D Embossed Shield Base -->
-          <path d="M24 3L43 10.5V24.5C43 36.8 34.8 45.8 24 49.5C13.2 45.8 5 36.8 5 24.5V10.5L24 3Z" stroke="url(#shieldBorderRoyal)" stroke-width="3.2" stroke-linejoin="round" fill="url(#shieldFillRoyal)"/>
-          <!-- Inner 3D Bevel Rim -->
-          <path d="M24 6.2L39.8 12.5V24.3C39.8 34.9 32.8 42.6 24 46C15.2 42.6 8.2 34.9 8.2 24.3V12.5L24 6.2Z" stroke="rgba(255, 255, 255, 0.25)" stroke-width="1" stroke-linejoin="round" fill="none"/>
-          <!-- E&I Text -->
-          <text x="24" y="26.5" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="800" font-size="15.5" letter-spacing="-0.4">E&amp;I</text>
-          <!-- Diagonal Royal Light Sweep (Top-Left to Bottom-Right) -->
-          <g clip-path="url(#shieldClip)">
-            <rect class="shield-sheen" x="-8" y="-20" width="22" height="92" fill="url(#royalLightSweep)"/>
-          </g>
-        </svg>
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="header-brand">
+        <div class="brand-icon-box">
+          <svg viewBox="0 0 48 52" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="E&amp;I Logo">
+            <defs>
+              <clipPath id="shieldClip">
+                <path d="M24 3L43 10.5V24.5C43 36.8 34.8 45.8 24 49.5C13.2 45.8 5 36.8 5 24.5V10.5L24 3Z" />
+              </clipPath>
+              <linearGradient id="shieldBorderRoyal" x1="5" y1="3" x2="43" y2="49.5" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="45%" stop-color="#e2e8f0" />
+                <stop offset="75%" stop-color="#fde68a" />
+                <stop offset="100%" stop-color="#ffffff" />
+              </linearGradient>
+              <linearGradient id="shieldFillRoyal" x1="5" y1="3" x2="43" y2="49.5" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="rgba(255, 255, 255, 0.24)" />
+                <stop offset="55%" stop-color="rgba(0, 80, 59, 0.28)" />
+                <stop offset="100%" stop-color="rgba(0, 28, 20, 0.45)" />
+              </linearGradient>
+              <linearGradient id="royalLightSweep" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="rgba(255, 255, 255, 0)" />
+                <stop offset="35%" stop-color="rgba(255, 255, 255, 0.18)" />
+                <stop offset="50%" stop-color="rgba(255, 251, 235, 0.78)" />
+                <stop offset="65%" stop-color="rgba(255, 255, 255, 0.18)" />
+                <stop offset="100%" stop-color="rgba(255, 255, 255, 0)" />
+              </linearGradient>
+            </defs>
+            <!-- 3D Embossed Shield Base -->
+            <path d="M24 3L43 10.5V24.5C43 36.8 34.8 45.8 24 49.5C13.2 45.8 5 36.8 5 24.5V10.5L24 3Z"
+              stroke="url(#shieldBorderRoyal)" stroke-width="3.2" stroke-linejoin="round"
+              fill="url(#shieldFillRoyal)" />
+            <!-- Inner 3D Bevel Rim -->
+            <path d="M24 6.2L39.8 12.5V24.3C39.8 34.9 32.8 42.6 24 46C15.2 42.6 8.2 34.9 8.2 24.3V12.5L24 6.2Z"
+              stroke="rgba(255, 255, 255, 0.25)" stroke-width="1" stroke-linejoin="round" fill="none" />
+            <!-- E&I Text -->
+            <text x="24" y="26.5" text-anchor="middle" dominant-baseline="central" fill="#ffffff"
+              font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="800" font-size="15.5"
+              letter-spacing="-0.4">E&amp;I</text>
+            <!-- Diagonal Royal Light Sweep (Top-Left to Bottom-Right) -->
+            <g clip-path="url(#shieldClip)">
+              <rect class="shield-sheen" x="-8" y="-20" width="22" height="92" fill="url(#royalLightSweep)" />
+            </g>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>সেন্ট্রাল ড্যাশবোর্ড, এনফোর্সমেন্ট এন্ড ইন্সপেকশন ডিরেক্টরেট</h1>
+          <span>Bangladesh Telecommunication Regulatory Commission (BTRC)</span>
+        </div>
       </div>
-      <div class="brand-text">
-        <h1>সেন্ট্রাল ড্যাশবোর্ড, এনফোর্সমেন্ট এন্ড ইন্সপেকশন ডিরেক্টরেট</h1>
-        <span>Bangladesh Telecommunication Regulatory Commission (BTRC)</span>
+
+      <!-- Auth Bar (Shown when logged in) -->
+      <div class="header-auth-bar" id="headerAuthBar" style="display:none;">
+        <div class="user-pill">
+          <i class="fas fa-user-check"></i>
+          <span id="headerUserName">Admin</span>
+          <span class="role-badge admin" id="headerUserRole">ADMIN</span>
+        </div>
+        <button class="btn-header" id="btnAdminPanel" onclick="openAdminModal()" style="display:none;"
+          title="ইউজার ব্যবস্থাপনা">
+          <i class="fas fa-users-gear"></i> ইউজার প্যানেল
+        </button>
+        <button class="btn-header" onclick="openChangePasswordModal()" title="পাসওয়ার্ড পরিবর্তন">
+          <i class="fas fa-key"></i> পাসওয়ার্ড
+        </button>
+        <button class="btn-header btn-logout" onclick="performLogout()" title="লগআউট">
+          <i class="fas fa-arrow-right-from-bracket"></i>
+        </button>
       </div>
     </div>
+  </header>
 
-    <!-- Auth Bar (Shown when logged in) -->
-    <div class="header-auth-bar" id="headerAuthBar" style="display:none;">
-      <div class="user-pill">
-        <i class="fas fa-user-check"></i>
-        <span id="headerUserName">Admin</span>
-        <span class="role-badge admin" id="headerUserRole">ADMIN</span>
+  <main>
+    <!-- Welcome / Role access notice -->
+    <div class="access-notice" id="accessNotice" style="display:none;">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <i class="fas fa-shield-alt" style="color:#2563eb; font-size:1.1rem;"></i>
+        <span id="accessNoticeText">আপনার রোল অনুযায়ী অনুমোদিত ডেটাবেজ ও পোর্টালসমূহের তালিকা নিচে দেওয়া হলো।</span>
       </div>
-      <button class="btn-header" id="btnAdminPanel" onclick="openAdminModal()" style="display:none;" title="ইউজার ব্যবস্থাপনা">
-        <i class="fas fa-users-gear"></i> ইউজার প্যানেল
-      </button>
-      <button class="btn-header" onclick="openChangePasswordModal()" title="পাসওয়ার্ড পরিবর্তন">
-        <i class="fas fa-key"></i> পাসওয়ার্ড
-      </button>
-      <button class="btn-header btn-logout" onclick="performLogout()" title="লগআউট">
-        <i class="fas fa-arrow-right-from-bracket"></i>
-      </button>
-    </div>
-  </div>
-</header>
-
-<main>
-  <!-- Welcome / Role access notice -->
-  <div class="access-notice" id="accessNotice" style="display:none;">
-    <div style="display:flex; align-items:center; gap:8px;">
-      <i class="fas fa-shield-alt" style="color:#2563eb; font-size:1.1rem;"></i>
-      <span id="accessNoticeText">আপনার রোল অনুযায়ী অনুমোদিত ডেটাবেজ ও পোর্টালসমূহের তালিকা নিচে দেওয়া হলো।</span>
-    </div>
-    <span class="tag t-gr" id="accessStatusBadge"><i class="fas fa-lock-open"></i> Authenticated</span>
-  </div>
-
-  <div class="card-grid">
-
-    <!-- Card 1: Commission Meeting Portal -->
-    <div class="card card-navy" id="card-meeting" onclick="handleCardClick('meeting', event)">
-      <div class="card-top">
-        <div class="card-ico c-navy"><i class="fas fa-landmark"></i></div>
-        <span class="tag t-bl" id="tag-meeting">Portal</span>
-      </div>
-      <div class="card-body">
-        <div class="card-title">ইএন্ডআই সংশ্লিষ্ট কমিশন সভার সিদ্ধান্তসমূহ</div>
-        <div class="card-sub">Meeting minutes &amp; decisions portal</div>
-      </div>
-      <div class="card-action">
-        <span id="action-text-meeting">পোর্টাল দেখুন</span>
-        <i class="fas fa-arrow-right" id="action-ico-meeting"></i>
-      </div>
+      <span class="tag t-gr" id="accessStatusBadge"><i class="fas fa-lock-open"></i> Authenticated</span>
     </div>
 
-    <!-- Card 2: SIM NID Search Portal -->
-    <div class="card card-cyan" id="card-sim" onclick="handleCardClick('sim', event)">
-      <div class="card-top">
-        <div class="card-ico c-cyan"><i class="fas fa-sim-card"></i></div>
-        <span class="tag t-tl" id="tag-sim">App</span>
+    <div class="card-grid">
+
+      <!-- Card 1: Commission Meeting Portal -->
+      <div class="card card-navy" id="card-meeting" onclick="handleCardClick('meeting', event)">
+        <div class="card-top">
+          <div class="card-ico c-navy"><i class="fas fa-landmark"></i></div>
+          <span class="tag t-bl" id="tag-meeting">Portal</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title">ইএন্ডআই সংশ্লিষ্ট কমিশন সভার সিদ্ধান্তসমূহ</div>
+          <div class="card-sub">Meeting minutes &amp; decisions portal</div>
+        </div>
+        <div class="card-action">
+          <span id="action-text-meeting">পোর্টাল দেখুন</span>
+          <i class="fas fa-arrow-right" id="action-ico-meeting"></i>
+        </div>
       </div>
-      <div class="card-body">
-        <div class="card-title">সিম সংক্রান্ত আবেদনের ডাটাবেজ</div>
-        <div class="card-sub">Search by Mobile or NID number</div>
+
+      <!-- Card 2: SIM NID Search Portal -->
+      <div class="card card-cyan" id="card-sim" onclick="handleCardClick('sim', event)">
+        <div class="card-top">
+          <div class="card-ico c-cyan"><i class="fas fa-sim-card"></i></div>
+          <span class="tag t-tl" id="tag-sim">App</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title">সিম সংক্রান্ত আবেদনের ডাটাবেজ</div>
+          <div class="card-sub">Search by Mobile or NID number</div>
+        </div>
+        <div class="card-action">
+          <span id="action-text-sim">অ্যাপ খুলুন</span>
+          <i class="fas fa-arrow-right" id="action-ico-sim"></i>
+        </div>
       </div>
-      <div class="card-action">
-        <span id="action-text-sim">অ্যাপ খুলুন</span>
-        <i class="fas fa-arrow-right" id="action-ico-sim"></i>
+
+      <!-- Card 3: Penalty Database -->
+      <div class="card card-red" id="card-penalty" onclick="handleCardClick('penalty', event)">
+        <div class="card-top">
+          <div class="card-ico c-red"><i class="fas fa-gavel"></i></div>
+          <span class="tag t-rd" id="tag-penalty">Database</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title">প্রশাসনিক জরিমানার ডাটাবেজ</div>
+          <div class="card-sub">All operators penalty database</div>
+        </div>
+        <div class="card-action">
+          <span id="action-text-penalty">ডাটাবেস দেখুন</span>
+          <i class="fas fa-arrow-right" id="action-ico-penalty"></i>
+        </div>
       </div>
+
+      <!-- Card 4: Field Inspection -->
+      <div class="card card-green" id="card-inspection" onclick="handleCardClick('inspection', event)">
+        <div class="card-top">
+          <div class="card-ico c-green"><i class="fas fa-table"></i></div>
+          <span class="tag t-gr" id="tag-inspection">Archive</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title">ইএন্ডআই পরিদর্শন প্রতিবেদন আর্কাইভ</div>
+          <div class="card-sub">Inspection records &amp; findings</div>
+        </div>
+        <div class="card-action">
+          <span id="action-text-inspection">রিপোর্ট হাব খুলুন</span>
+          <i class="fas fa-arrow-right" id="action-ico-inspection"></i>
+        </div>
+      </div>
+
+      <!-- Card 5: Calendar -->
+      <div class="card card-amber" id="card-calendar" onclick="handleCardClick('calendar', event)">
+        <div class="card-top">
+          <div class="card-ico c-amber"><i class="fas fa-calendar-days"></i></div>
+          <span class="tag t-am" id="tag-calendar">Calendar</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title">ইন্সপেকশন ক্যালেন্ডার</div>
+          <div class="card-sub">Inspection &amp; event calendar</div>
+        </div>
+        <div class="card-action">
+          <span id="action-text-calendar">ক্যালেন্ডার দেখুন</span>
+          <i class="fas fa-arrow-right" id="action-ico-calendar"></i>
+        </div>
+      </div>
+
+      <!-- Card 6: Inspection Tools -->
+      <div class="card card-purple" id="card-tools" onclick="handleCardClick('tools', event)">
+        <div class="card-top">
+          <div class="card-ico c-purple"><i class="fas fa-toolbox"></i></div>
+          <span class="tag t-pr" id="tag-tools">Tools</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title">ইন্সপেকশন টুলস</div>
+          <div class="card-sub">Field inspection utilities &amp; tools</div>
+        </div>
+        <div class="card-action">
+          <span id="action-text-tools">টুলস খুলুন</span>
+          <i class="fas fa-arrow-right" id="action-ico-tools"></i>
+        </div>
+      </div>
+
+      <!-- Card 7: R&D -->
+      <div class="card card-indigo" id="card-rd" onclick="handleCardClick('rd', event)">
+        <div class="card-top">
+          <div class="card-ico c-indigo"><i class="fas fa-folder-open"></i></div>
+          <span class="tag t-in" id="tag-rd">R&amp;D</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title">R&amp;D</div>
+          <div class="card-sub">Research &amp; Development</div>
+        </div>
+        <div class="card-action">
+          <span id="action-text-rd">প্রবেশ করুন</span>
+          <i class="fas fa-arrow-right" id="action-ico-rd"></i>
+        </div>
+      </div>
+
     </div>
+  </main>
 
-    <!-- Card 3: Penalty Database -->
-    <div class="card card-red" id="card-penalty" onclick="handleCardClick('penalty', event)">
-      <div class="card-top">
-        <div class="card-ico c-red"><i class="fas fa-gavel"></i></div>
-        <span class="tag t-rd" id="tag-penalty">Database</span>
-      </div>
-      <div class="card-body">
-        <div class="card-title">প্রশাসনিক জরিমানার ডাটাবেজ</div>
-        <div class="card-sub">All operators penalty database</div>
-      </div>
-      <div class="card-action">
-        <span id="action-text-penalty">ডাটাবেস দেখুন</span>
-        <i class="fas fa-arrow-right" id="action-ico-penalty"></i>
-      </div>
+  <footer>
+    <div class="footer-content">
+      <i class="fas fa-shield-halved" style="color:#006a4e"></i>
+      <span>Enforcement &amp; Inspection Directorate</span>
+      <span>&bull;</span>
+      <span>BTRC</span>
+      <span>&bull;</span>
+      <span>&copy; ২০২৬</span>
     </div>
+  </footer>
 
-    <!-- Card 4: Field Inspection -->
-    <div class="card card-green" id="card-inspection" onclick="handleCardClick('inspection', event)">
-      <div class="card-top">
-        <div class="card-ico c-green"><i class="fas fa-table"></i></div>
-        <span class="tag t-gr" id="tag-inspection">Archive</span>
-      </div>
-      <div class="card-body">
-        <div class="card-title">ইএন্ডআই পরিদর্শন প্রতিবেদন আর্কাইভ</div>
-        <div class="card-sub">Inspection records &amp; findings</div>
-      </div>
-      <div class="card-action">
-        <span id="action-text-inspection">রিপোর্ট হাব খুলুন</span>
-        <i class="fas fa-arrow-right" id="action-ico-inspection"></i>
-      </div>
-    </div>
-
-    <!-- Card 5: Calendar -->
-    <div class="card card-amber" id="card-calendar" onclick="handleCardClick('calendar', event)">
-      <div class="card-top">
-        <div class="card-ico c-amber"><i class="fas fa-calendar-days"></i></div>
-        <span class="tag t-am" id="tag-calendar">Calendar</span>
-      </div>
-      <div class="card-body">
-        <div class="card-title">ইন্সপেকশন ক্যালেন্ডার</div>
-        <div class="card-sub">Inspection &amp; event calendar</div>
-      </div>
-      <div class="card-action">
-        <span id="action-text-calendar">ক্যালেন্ডার দেখুন</span>
-        <i class="fas fa-arrow-right" id="action-ico-calendar"></i>
-      </div>
-    </div>
-
-    <!-- Card 6: Inspection Tools -->
-    <div class="card card-purple" id="card-tools" onclick="handleCardClick('tools', event)">
-      <div class="card-top">
-        <div class="card-ico c-purple"><i class="fas fa-toolbox"></i></div>
-        <span class="tag t-pr" id="tag-tools">Tools</span>
-      </div>
-      <div class="card-body">
-        <div class="card-title">ইন্সপেকশন টুলস</div>
-        <div class="card-sub">Field inspection utilities &amp; tools</div>
-      </div>
-      <div class="card-action">
-        <span id="action-text-tools">টুলস খুলুন</span>
-        <i class="fas fa-arrow-right" id="action-ico-tools"></i>
-      </div>
-    </div>
-
-    <!-- Card 7: R&D -->
-    <div class="card card-indigo" id="card-rd" onclick="handleCardClick('rd', event)">
-      <div class="card-top">
-        <div class="card-ico c-indigo"><i class="fas fa-folder-open"></i></div>
-        <span class="tag t-in" id="tag-rd">R&amp;D</span>
-      </div>
-      <div class="card-body">
-        <div class="card-title">R&amp;D</div>
-        <div class="card-sub">Research &amp; Development</div>
-      </div>
-      <div class="card-action">
-        <span id="action-text-rd">প্রবেশ করুন</span>
-        <i class="fas fa-arrow-right" id="action-ico-rd"></i>
-      </div>
-    </div>
-
-  </div>
-</main>
-
-<footer>
-  <div class="footer-content">
-    <i class="fas fa-shield-halved" style="color:#006a4e"></i>
-    <span>Enforcement &amp; Inspection Directorate</span>
-    <span>&bull;</span>
-    <span>BTRC</span>
-    <span>&bull;</span>
-    <span>&copy; ২০২৬</span>
-  </div>
-</footer>
-
-<!-- ========================================================
+  <!-- ========================================================
      1. LOGIN OVERLAY MODAL
      ======================================================== -->
-<div class="auth-overlay" id="authOverlay" style="display:none;">
-  <div class="auth-card">
-    <div class="auth-header-ico">
-      <i class="fas fa-shield-halved"></i>
-    </div>
-    <h2>নিরাপদ প্রবেশদ্বার</h2>
-    <p>সেন্ট্রাল ইএন্ডআই ড্যাশবোর্ডে প্রবেশের জন্য লগইন করুন</p>
+  <div class="auth-overlay" id="authOverlay" style="display:none;">
+    <div class="auth-card">
+      <div class="auth-header-ico">
+        <i class="fas fa-shield-halved"></i>
+      </div>
+      <h2>নিরাপদ প্রবেশদ্বার</h2>
+      <p>সেন্ট্রাল ইএন্ডআই ড্যাশবোর্ডে প্রবেশের জন্য লগইন করুন</p>
 
-    <div class="auth-error" id="loginError">
-      <i class="fas fa-circle-exclamation"></i>
-      <span id="loginErrorText">ভুল ইউজারনেম অথবা পাসওয়ার্ড!</span>
-    </div>
-
-    <form class="auth-form" onsubmit="event.preventDefault(); handleLogin();">
-      <div class="form-group">
-        <label for="loginUsername">ইউজারনেম (Username)</label>
-        <div class="input-wrap">
-          <i class="fas fa-user prefix-icon"></i>
-          <input type="text" id="loginUsername" placeholder="ইউজারনেম লিখুন" required autocomplete="username" />
-        </div>
+      <div class="auth-error" id="loginError">
+        <i class="fas fa-circle-exclamation"></i>
+        <span id="loginErrorText">ভুল ইউজারনেম অথবা পাসওয়ার্ড!</span>
       </div>
 
-      <div class="form-group">
-        <label for="loginPassword">পাসওয়ার্ড (Password)</label>
-        <div class="input-wrap">
-          <i class="fas fa-lock prefix-icon"></i>
-          <input type="password" id="loginPassword" placeholder="পাসওয়ার্ড লিখুন" required autocomplete="current-password" />
-          <button type="button" class="btn-toggle-eye" onclick="togglePasswordVisibility('loginPassword', this)">
-            <i class="fas fa-eye"></i>
-          </button>
+      <form class="auth-form" onsubmit="event.preventDefault(); handleLogin();">
+        <div class="form-group">
+          <label for="loginUsername">ইউজারনেম (Username)</label>
+          <div class="input-wrap">
+            <i class="fas fa-user prefix-icon"></i>
+            <input type="text" id="loginUsername" placeholder="ইউজারনেম লিখুন" required autocomplete="username" />
+          </div>
         </div>
-      </div>
 
-      <button type="submit" class="btn-auth-submit">
-        <i class="fas fa-right-to-bracket"></i> লগইন করুন
-      </button>
-    </form>
-
-    <div class="auth-footer-help">
-      <span style="font-size:0.75rem;">ডিফল্ট অ্যাডমিন: <code>admin</code></span>
-      <a onclick="openRecoveryModal()"><i class="fas fa-circle-question"></i> রিসেট সহায়তা</a>
-    </div>
-  </div>
-</div>
-
-<!-- ========================================================
-     2. ADMIN USER MANAGEMENT MODAL
-     ======================================================== -->
-<div class="modal-backdrop" id="adminModal">
-  <div class="modal-box">
-    <div class="modal-head">
-      <h3><i class="fas fa-users-gear" style="color:#006a4e"></i> ব্যবহারকারী ও পাসওয়ার্ড ব্যবস্থাপনা</h3>
-      <button class="btn-modal-close" onclick="closeModal('adminModal')"><i class="fas fa-times"></i></button>
-    </div>
-    <div class="modal-body">
-      <!-- Add New User Form Section -->
-      <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:1.15rem; margin-bottom:1.5rem;">
-        <h4 style="font-size:0.92rem; font-weight:700; color:#1e293b; margin-bottom:0.75rem; display:flex; align-items:center; gap:6px;">
-          <i class="fas fa-user-plus" style="color:#006a4e"></i> নতুন ইউজার তৈরি করুন
-        </h4>
-        <form onsubmit="event.preventDefault(); handleAddNewUser();">
-          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)) 120px; gap:0.75rem; align-items:end;">
-            <div class="form-group">
-              <label style="font-size:0.78rem;">ইউজারনেম</label>
-              <input type="text" id="newUsername" placeholder="যেমন: officer2" required style="padding:7px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.85rem;" />
-            </div>
-            <div class="form-group">
-              <label style="font-size:0.78rem;">পাসওয়ার্ড</label>
-              <input type="text" id="newPassword" placeholder="পাসওয়ার্ড দিন" required style="padding:7px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.85rem;" />
-            </div>
-            <div class="form-group">
-              <label style="font-size:0.78rem;">রোল / পদবী</label>
-              <select id="newRole" onchange="onRoleDropdownChange()" style="padding:7px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.85rem;">
-                <option value="admin">Admin (Full Access + Manage)</option>
-                <option value="director">Director (All Portals)</option>
-                <option value="officer" selected>Officer (Custom Access)</option>
-                <option value="viewer">Viewer (Only Meeting)</option>
-              </select>
-            </div>
-            <button type="submit" class="btn-auth-submit" style="margin:0; padding:8px 12px; font-size:0.85rem;">
-              <i class="fas fa-plus"></i> যোগ করুন
+        <div class="form-group">
+          <label for="loginPassword">পাসওয়ার্ড (Password)</label>
+          <div class="input-wrap">
+            <i class="fas fa-lock prefix-icon"></i>
+            <input type="password" id="loginPassword" placeholder="পাসওয়ার্ড লিখুন" required
+              autocomplete="current-password" />
+            <button type="button" class="btn-toggle-eye" onclick="togglePasswordVisibility('loginPassword', this)">
+              <i class="fas fa-eye"></i>
             </button>
           </div>
-
-          <!-- Permissions Checkboxes for New User -->
-          <div style="margin-top:0.85rem; padding-top:0.75rem; border-top:1px dashed #cbd5e1;">
-            <label style="font-size:0.78rem; font-weight:700; color:#334155; display:block; margin-bottom:6px;">
-              <i class="fas fa-key" style="color:#006a4e"></i> কোন কোন পোর্টালে এক্সেস পাবে? (টিক দিন):
-            </label>
-            <div style="display:flex; gap:16px; flex-wrap:wrap; font-size:0.82rem; color:#1e293b;">
-              <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
-                <input type="checkbox" id="perm_meeting" checked /> সভা সিদ্ধান্ত
-              </label>
-              <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
-                <input type="checkbox" id="perm_sim" checked /> সিম ডাটাবেজ
-              </label>
-              <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
-                <input type="checkbox" id="perm_penalty" checked /> জরিমানা ডাটাবেজ
-              </label>
-              <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
-                <input type="checkbox" id="perm_inspection" checked /> পরিদর্শন হাব
-              </label>
-            </div>
-          </div>
-        </form>
-      </div>
-
-      <!-- Users List -->
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem; flex-wrap:wrap; gap:8px;">
-        <div>
-          <h4 style="font-size:0.95rem; font-weight:700; color:#0f172a;">বর্তমান সক্রিয় ব্যবহারকারী তালিকা</h4>
-          <span style="font-size:0.75rem; color:#64748b;">
-            💡 <strong>টিপস:</strong> 'এক্সেস অনুমতি' কলামের যেকোনো বাটনে ক্লিক করে সাথে সাথে ওই পোর্টালে পারমিশন <strong>চালু (On)</strong> বা <strong>বন্ধ (Off)</strong> করুন।
-          </span>
         </div>
-        <button class="btn-action-sm" onclick="resetUsersToDefault()" title="ডিফল্ট তালিকায় ফিরিয়ে নিন">
-          <i class="fas fa-rotate-left"></i> ফ্যাক্টরি রিসেট
-        </button>
-      </div>
 
-      <div style="overflow-x:auto;">
-        <table class="user-table">
-          <thead>
-            <tr>
-              <th>ইউজারনেম</th>
-              <th>রোল</th>
-              <th>এক্সেস অনুমতি (ক্লিক করে পরিবর্তন করুন)</th>
-              <th>অ্যাকশন</th>
-            </tr>
-          </thead>
-          <tbody id="userTableBody">
-            <!-- Populated via JS -->
-          </tbody>
-        </table>
+        <button type="submit" class="btn-auth-submit">
+          <i class="fas fa-right-to-bracket"></i> লগইন করুন
+        </button>
+      </form>
+
+      <div class="auth-footer-help">
+        <span style="font-size:0.75rem;">ডিফল্ট অ্যাডমিন: <code>admin</code></span>
+        <a onclick="openRecoveryModal()"><i class="fas fa-circle-question"></i> রিসেট সহায়তা</a>
       </div>
     </div>
   </div>
-</div>
 
-<!-- ========================================================
+  <!-- ========================================================
+     2. ADMIN USER MANAGEMENT MODAL
+     ======================================================== -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3><i class="fas fa-users-gear" style="color:#006a4e"></i> ব্যবহারকারী ও পাসওয়ার্ড ব্যবস্থাপনা</h3>
+        <button class="btn-modal-close" onclick="closeModal('adminModal')"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <!-- Add New User Form Section -->
+        <div
+          style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:1.15rem; margin-bottom:1.5rem;">
+          <h4
+            style="font-size:0.92rem; font-weight:700; color:#1e293b; margin-bottom:0.75rem; display:flex; align-items:center; gap:6px;">
+            <i class="fas fa-user-plus" style="color:#006a4e"></i> নতুন ইউজার তৈরি করুন
+          </h4>
+          <form onsubmit="event.preventDefault(); handleAddNewUser();">
+            <div
+              style="display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)) 120px; gap:0.75rem; align-items:end;">
+              <div class="form-group">
+                <label style="font-size:0.78rem;">ইউজারনেম</label>
+                <input type="text" id="newUsername" placeholder="যেমন: officer2" required
+                  style="padding:7px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.85rem;" />
+              </div>
+              <div class="form-group">
+                <label style="font-size:0.78rem;">পাসওয়ার্ড</label>
+                <input type="text" id="newPassword" placeholder="পাসওয়ার্ড দিন" required
+                  style="padding:7px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.85rem;" />
+              </div>
+              <div class="form-group">
+                <label style="font-size:0.78rem;">রোল / পদবী</label>
+                <select id="newRole" onchange="onRoleDropdownChange()"
+                  style="padding:7px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.85rem;">
+                  <option value="admin">Admin (Full Access + Manage)</option>
+                  <option value="director">Director (All Portals)</option>
+                  <option value="officer" selected>Officer (Custom Access)</option>
+                  <option value="viewer">Viewer (Only Meeting)</option>
+                </select>
+              </div>
+              <button type="submit" class="btn-auth-submit" style="margin:0; padding:8px 12px; font-size:0.85rem;">
+                <i class="fas fa-plus"></i> যোগ করুন
+              </button>
+            </div>
+
+            <!-- Permissions Checkboxes for New User -->
+            <div style="margin-top:0.85rem; padding-top:0.75rem; border-top:1px dashed #cbd5e1;">
+              <label style="font-size:0.78rem; font-weight:700; color:#334155; display:block; margin-bottom:6px;">
+                <i class="fas fa-key" style="color:#006a4e"></i> কোন কোন পোর্টালে এক্সেস পাবে? (টিক দিন):
+              </label>
+              <div style="display:flex; gap:16px; flex-wrap:wrap; font-size:0.82rem; color:#1e293b;">
+                <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
+                  <input type="checkbox" id="perm_meeting" checked /> সভা সিদ্ধান্ত
+                </label>
+                <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
+                  <input type="checkbox" id="perm_sim" checked /> সিম ডাটাবেজ
+                </label>
+                <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
+                  <input type="checkbox" id="perm_penalty" checked /> জরিমানা ডাটাবেজ
+                </label>
+                <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
+                  <input type="checkbox" id="perm_inspection" checked /> পরিদর্শন হাব
+                </label>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Users List -->
+        <div
+          style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem; flex-wrap:wrap; gap:8px;">
+          <div>
+            <h4 style="font-size:0.95rem; font-weight:700; color:#0f172a;">বর্তমান সক্রিয় ব্যবহারকারী তালিকা</h4>
+            <span style="font-size:0.75rem; color:#64748b;">
+              💡 <strong>টিপস:</strong> 'এক্সেস অনুমতি' কলামের যেকোনো বাটনে ক্লিক করে সাথে সাথে ওই পোর্টালে পারমিশন
+              <strong>চালু (On)</strong> বা <strong>বন্ধ (Off)</strong> করুন।
+            </span>
+          </div>
+          <button class="btn-action-sm" onclick="resetUsersToDefault()" title="ডিফল্ট তালিকায় ফিরিয়ে নিন">
+            <i class="fas fa-rotate-left"></i> ফ্যাক্টরি রিসেট
+          </button>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table class="user-table">
+            <thead>
+              <tr>
+                <th>ইউজারনেম</th>
+                <th>রোল</th>
+                <th>এক্সেস অনুমতি (ক্লিক করে পরিবর্তন করুন)</th>
+                <th>অ্যাকশন</th>
+              </tr>
+            </thead>
+            <tbody id="userTableBody">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
      3. CHANGE PASSWORD MODAL (Self Service)
      ======================================================== -->
-<div class="modal-backdrop" id="changePassModal">
-  <div class="modal-box modal-sm">
-    <div class="modal-head">
-      <h3><i class="fas fa-key" style="color:#006a4e"></i> পাসওয়ার্ড পরিবর্তন</h3>
-      <button class="btn-modal-close" onclick="closeModal('changePassModal')"><i class="fas fa-times"></i></button>
-    </div>
-    <div class="modal-body">
-      <form class="auth-form" onsubmit="event.preventDefault(); handleChangePassword();">
-        <div class="form-group">
-          <label>বর্তমান পাসওয়ার্ড</label>
-          <input type="password" id="currentPassInput" required style="padding:8px 12px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:0.9rem;" />
-        </div>
-        <div class="form-group">
-          <label>নতুন পাসওয়ার্ড</label>
-          <input type="password" id="newPassInput" required style="padding:8px 12px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:0.9rem;" />
-        </div>
-        <div class="form-group">
-          <label>নতুন পাসওয়ার্ড নিশ্চিত করুন</label>
-          <input type="password" id="confirmPassInput" required style="padding:8px 12px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:0.9rem;" />
-        </div>
-        <button type="submit" class="btn-auth-submit">
-          <i class="fas fa-check"></i> পাসওয়ার্ড আপডেট করুন
-        </button>
-      </form>
+  <div class="modal-backdrop" id="changePassModal">
+    <div class="modal-box modal-sm">
+      <div class="modal-head">
+        <h3><i class="fas fa-key" style="color:#006a4e"></i> পাসওয়ার্ড পরিবর্তন</h3>
+        <button class="btn-modal-close" onclick="closeModal('changePassModal')"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <form class="auth-form" onsubmit="event.preventDefault(); handleChangePassword();">
+          <div class="form-group">
+            <label>বর্তমান পাসওয়ার্ড</label>
+            <input type="password" id="currentPassInput" required
+              style="padding:8px 12px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:0.9rem;" />
+          </div>
+          <div class="form-group">
+            <label>নতুন পাসওয়ার্ড</label>
+            <input type="password" id="newPassInput" required
+              style="padding:8px 12px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:0.9rem;" />
+          </div>
+          <div class="form-group">
+            <label>নতুন পাসওয়ার্ড নিশ্চিত করুন</label>
+            <input type="password" id="confirmPassInput" required
+              style="padding:8px 12px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:0.9rem;" />
+          </div>
+          <button type="submit" class="btn-auth-submit">
+            <i class="fas fa-check"></i> পাসওয়ার্ড আপডেট করুন
+          </button>
+        </form>
+      </div>
     </div>
   </div>
-</div>
 
-<!-- ========================================================
+  <!-- ========================================================
      4. RECOVERY / FORGOT PASSWORD MODAL
      ======================================================== -->
-<div class="modal-backdrop" id="recoveryModal">
-  <div class="modal-box modal-sm">
-    <div class="modal-head">
-      <h3><i class="fas fa-shield-cat" style="color:#d97706"></i> মাস্টার রিকভারি রিসেট</h3>
-      <button class="btn-modal-close" onclick="closeModal('recoveryModal')"><i class="fas fa-times"></i></button>
-    </div>
-    <div class="modal-body">
-      <p style="font-size:0.85rem; color:#64748b; margin-bottom:1rem;">
-        যদি অ্যাডমিন পাসওয়ার্ড ভুলে যান, ডিপার্টমেন্টাল <strong>মাস্টার রিকভারি কী (Master Recovery Key)</strong> প্রদান করে যেকোনো ইউজারের পাসওয়ার্ড রিসেট করুন।
-      </p>
-      <form class="auth-form" onsubmit="event.preventDefault(); handleMasterRecovery();">
-        <div class="form-group">
-          <label>মাস্টার রিকভারি কী (Master Key)</label>
-          <input type="password" id="recoveryMasterKey" placeholder="BTRC-EI-2026" required style="padding:8px 12px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:0.9rem;" />
-        </div>
-        <div class="form-group">
-          <label>কোন ইউজারের পাসওয়ার্ড রিসেট করবেন?</label>
-          <input type="text" id="recoveryTargetUser" placeholder="যেমন: admin" required style="padding:8px 12px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:0.9rem;" />
-        </div>
-        <div class="form-group">
-          <label>নতুন পাসওয়ার্ড</label>
-          <input type="text" id="recoveryNewPass" placeholder="নতুন পাসওয়ার্ড দিন" required style="padding:8px 12px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:0.9rem;" />
-        </div>
-        <button type="submit" class="btn-auth-submit" style="background:linear-gradient(135deg, #d97706, #b45309)">
-          <i class="fas fa-rotate"></i> পাসওয়ার্ড রিসেট সম্পন্ন করুন
-        </button>
-      </form>
+  <div class="modal-backdrop" id="recoveryModal">
+    <div class="modal-box modal-sm">
+      <div class="modal-head">
+        <h3><i class="fas fa-shield-cat" style="color:#d97706"></i> মাস্টার রিকভারি রিসেট</h3>
+        <button class="btn-modal-close" onclick="closeModal('recoveryModal')"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:0.85rem; color:#64748b; margin-bottom:1rem;">
+          যদি অ্যাডমিন পাসওয়ার্ড ভুলে যান, ডিপার্টমেন্টাল <strong>মাস্টার রিকভারি কী (Master Recovery Key)</strong>
+          প্রদান করে যেকোনো ইউজারের পাসওয়ার্ড রিসেট করুন।
+        </p>
+        <form class="auth-form" onsubmit="event.preventDefault(); handleMasterRecovery();">
+          <div class="form-group">
+            <label>মাস্টার রিকভারি কী (Master Key)</label>
+            <input type="password" id="recoveryMasterKey" placeholder="BTRC-EI-2026" required
+              style="padding:8px 12px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:0.9rem;" />
+          </div>
+          <div class="form-group">
+            <label>কোন ইউজারের পাসওয়ার্ড রিসেট করবেন?</label>
+            <input type="text" id="recoveryTargetUser" placeholder="যেমন: admin" required
+              style="padding:8px 12px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:0.9rem;" />
+          </div>
+          <div class="form-group">
+            <label>নতুন পাসওয়ার্ড</label>
+            <input type="text" id="recoveryNewPass" placeholder="নতুন পাসওয়ার্ড দিন" required
+              style="padding:8px 12px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:0.9rem;" />
+          </div>
+          <button type="submit" class="btn-auth-submit" style="background:linear-gradient(135deg, #d97706, #b45309)">
+            <i class="fas fa-rotate"></i> পাসওয়ার্ড রিসেট সম্পন্ন করুন
+          </button>
+        </form>
+      </div>
     </div>
   </div>
-</div>
 
-<!-- ========================================================
+  <!-- ========================================================
      5. CUSTOM RIGHT-CLICK CONTEXT MENU
      ======================================================== -->
-<div id="cardContextMenu" class="card-context-menu">
-  <div class="context-menu-title" id="contextMenuTitle">মেন্যু</div>
-  <button class="context-menu-item" onclick="handleContextMenuAction('newTab')">
-    <i class="fas fa-arrow-up-right-from-square"></i> নতুন ট্যাবে খুলুন (Open in new tab)
-  </button>
-  <button class="context-menu-item" onclick="handleContextMenuAction('sameTab')">
-    <i class="fas fa-arrow-right-to-bracket"></i> বর্তমান ট্যাবে খুলুন (Open in this tab)
-  </button>
-</div>
+  <div id="cardContextMenu" class="card-context-menu">
+    <div class="context-menu-title" id="contextMenuTitle">মেন্যু</div>
+    <button class="context-menu-item" onclick="handleContextMenuAction('newTab')">
+      <i class="fas fa-arrow-up-right-from-square"></i> নতুন ট্যাবে খুলুন (Open in new tab)
+    </button>
+    <button class="context-menu-item" onclick="handleContextMenuAction('sameTab')">
+      <i class="fas fa-arrow-right-to-bracket"></i> বর্তমান ট্যাবে খুলুন (Open in this tab)
+    </button>
+  </div>
 
-<!-- ========================================================
+  <!-- ========================================================
      CORE SECURITY, ENCRYPTION & RBAC ENGINE (JAVASCRIPT)
      ======================================================== -->
-<script>
-  /**
-   * BTRC E&I Central Portal Security Subsystem
-   * 1. URL Obfuscation / Cipher Storage (No plain URLs in DOM)
-   * 2. Role-Based Access Control (Admin, Director, Officer, Viewer)
-   * 3. LocalStorage Persistence with Factory Defaults
-   * 4. Dynamic Decryption & Direct Secure Launch
-   * 5. Interactive One-Click Permission Toggles
-   */
+  <script>
+    /**
+     * BTRC E&I Central Portal Security Subsystem
+     * 1. URL Obfuscation / Cipher Storage (No plain URLs in DOM)
+     * 2. Role-Based Access Control (Admin, Director, Officer, Viewer)
+     * 3. LocalStorage Persistence with Factory Defaults
+     * 4. Dynamic Decryption & Direct Secure Launch
+     * 5. Interactive One-Click Permission Toggles
+     */
 
-  // ========================================================
-  // SYSTEM ACCESS & AUTHENTICATION MODE
-  // true  = পাসওয়ার্ড ও ইউজার রোল সিস্টেম সক্রিয় (লগইন আবশ্যক)
-  // false = পাসওয়ার্ড ছাড়া উন্মুক্ত মোড (সকলের জন্য সরাসরি এক্সেস)
-  // (রবিবার পাসওয়ার্ড চালু করতে চাইলে এটিকে true করে দিলেই হবে)
-  // ========================================================
-  const AUTH_ENABLED = false;
+    // ========================================================
+    // SYSTEM ACCESS & AUTHENTICATION MODE
+    // true  = পাসওয়ার্ড ও ইউজার রোল সিস্টেম সক্রিয় (লগইন আবশ্যক)
+    // false = পাসওয়ার্ড ছাড়া উন্মুক্ত মোড (সকলের জন্য সরাসরি এক্সেস)
+    // (রবিবার পাসওয়ার্ড চালু করতে চাইলে এটিকে true করে দিলেই হবে)
+    // ========================================================
+    const AUTH_ENABLED = false;
 
-  // 1. OBFUSCATED / ENCRYPTED TARGET PROJECT PAYLOADS
-  const CIPHER_STORE = {
-    // btrc-meeting-portal
-    "meeting": "aHR0cHM6Ly9hYm1hbm5hbjE3NjEuZ2l0aHViLmlvL2J0cmMtbWVldGluZy1wb3J0YWwv",
-    // SIM NID Search Portal (Apps Script)
-    "sim": "aHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy9BS2Z5Y2J6QzFyWHJubW1kekFCb3o4cC1vaEZ3YXNpRVFkM2REc0FkV055NmdPZW9RWEpITmNVWVBCMGtWOHhlWWk0VUZjSi0vZXhlYw==",
-    // Penalty Database (Apps Script) - Updated
-    "penalty": "aHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy9BS2Z5Y2J4ZWlRWld5eWlKaThsZ1JZWkpKNVk0NmMycmxwaGhkcC1FMEJmVHU2QW01MHR1QjN6V0x2dllUR2NqQ2lTV3c2M3IvZXhlYw==",
-    // Field Inspection Archive (Apps Script) - Updated
-    "inspection": "aHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy9BS2Z5Y2J6RkFvbnhNLW5xYlVIMG0wSkNua2s2MDlMMTg2RFFTYXVXM3J0U3o1WVF1VU9pRlRWWng3SVdIVV9XSjdLR3BBL2V4ZWM="
-  };
+    // 1. OBFUSCATED / ENCRYPTED TARGET PROJECT PAYLOADS
+    const CIPHER_STORE = {
+      // btrc-meeting-portal
+      "meeting": "aHR0cHM6Ly9hYm1hbm5hbjE3NjEuZ2l0aHViLmlvL2J0cmMtbWVldGluZy1wb3J0YWwv",
+      // SIM NID Search Portal (Apps Script)
+      "sim": "aHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy9BS2Z5Y2J6QzFyWHJubW1kekFCb3o4cC1vaEZ3YXNpRVFkM2REc0FkV055NmdPZW9RWEpITmNVWVBCMGtWOHhlWWk0VUZjSi0vZXhlYw==",
+      // Penalty Database (Apps Script) - Updated
+      "penalty": "aHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy9BS2Z5Y2J4ZWlRWld5eWlKaThsZ1JZWkpKNVk0NmMycmxwaGhkcC1FMEJmVHU2QW01MHR1QjN6V0x2dllUR2NqQ2lTV3c2M3IvZXhlYw==",
+      // Field Inspection Archive (Apps Script) - Updated
+      "inspection": "aHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy9BS2Z5Y2J6RkFvbnhNLW5xYlVIMG0wSkNua2s2MDlMMTg2RFFTYXVXM3J0U3o1WVF1VU9pRlRWWng3SVdIVV9XSjdLR3BBL2V4ZWM="
+    };
 
-  const PROJECT_TITLES = {
-    "meeting": "ইএন্ডআই সংশ্লিষ্ট কমিশন সভার সিদ্ধান্তসমূহ",
-    "sim": "সিম সংক্রান্ত আবেদনের ডাটাবেজ",
-    "penalty": "প্রশাসনিক জরিমানার ডাটাবেজ",
-    "inspection": "ইএন্ডআই পরিদর্শন প্রতিবেদন আর্কাইভ",
-    "calendar": "ইন্সপেকশন ক্যালেন্ডার",
-    "tools": "ইন্সপেকশন টুলস",
-    "rd": "R&D"
-  };
+    const PROJECT_TITLES = {
+      "meeting": "ইএন্ডআই সংশ্লিষ্ট কমিশন সভার সিদ্ধান্তসমূহ",
+      "sim": "সিম সংক্রান্ত আবেদনের ডাটাবেজ",
+      "penalty": "প্রশাসনিক জরিমানার ডাটাবেজ",
+      "inspection": "ইএন্ডআই পরিদর্শন প্রতিবেদন আর্কাইভ",
+      "calendar": "ইন্সপেকশন ক্যালেন্ডার",
+      "tools": "ইন্সপেকশন টুলস",
+      "rd": "R&D"
+    };
 
-  const PROJECT_LABELS = {
-    "meeting": "মিটিং",
-    "sim": "সিম",
-    "penalty": "জরিমানা",
-    "inspection": "পরিদর্শন",
-    "calendar": "ক্যালেন্ডার",
-    "tools": "টুলস",
-    "rd": "R&D"
-  };
+    const PROJECT_LABELS = {
+      "meeting": "মিটিং",
+      "sim": "সিম",
+      "penalty": "জরিমানা",
+      "inspection": "পরিদর্শন",
+      "calendar": "ক্যালেন্ডার",
+      "tools": "টুলস",
+      "rd": "R&D"
+    };
 
-  const DEFAULT_PROJECT_TAGS = {
-    "meeting": { text: "Portal", class: "t-bl" },
-    "sim": { text: "App", class: "t-tl" },
-    "penalty": { text: "Database", class: "t-rd" },
-    "inspection": { text: "Archive", class: "t-gr" },
-    "calendar": { text: "Calendar", class: "t-am" },
-    "tools": { text: "Tools", class: "t-pr" },
-    "rd": { text: "R&D", class: "t-in" }
-  };
+    const DEFAULT_PROJECT_TAGS = {
+      "meeting": { text: "Portal", class: "t-bl" },
+      "sim": { text: "App", class: "t-tl" },
+      "penalty": { text: "Database", class: "t-rd" },
+      "inspection": { text: "Archive", class: "t-gr" },
+      "calendar": { text: "Calendar", class: "t-am" },
+      "tools": { text: "Tools", class: "t-pr" },
+      "rd": { text: "R&D", class: "t-in" }
+    };
 
-  const ALL_PROJECT_KEYS = ["meeting", "sim", "penalty", "inspection", "calendar", "tools", "rd"];
+    const ALL_PROJECT_KEYS = ["meeting", "sim", "penalty", "inspection", "calendar", "tools", "rd"];
 
-  // Master recovery key for emergency administrative resets
-  const MASTER_RECOVERY_KEY = "BTRC-EI-2026";
+    // Master recovery key for emergency administrative resets
+    const MASTER_RECOVERY_KEY = "BTRC-EI-2026";
 
-  // 2. DEFAULT USERS CONFIGURATION
-  const DEFAULT_USERS = [
-    {
-      username: "admin",
-      password: "btrc@admin2026",
-      name: "সিস্টেম অ্যাডমিন",
-      role: "admin",
-      allowedProjects: ["meeting", "sim", "penalty", "inspection"]
-    },
-    {
-      username: "director",
-      password: "ei@director",
-      name: "পরিচালক (ইএন্ডআই)",
-      role: "director",
-      allowedProjects: ["meeting", "sim", "penalty", "inspection"]
-    },
-    {
-      username: "officer",
-      password: "btrc@inspect",
-      name: "পরিদর্শন কর্মকর্তা",
-      role: "officer",
-      allowedProjects: ["meeting", "sim", "penalty", "inspection"]
-    },
-    {
-      username: "viewer",
-      password: "btrc@view123",
-      name: "সাধারণ ভিউয়ার",
-      role: "viewer",
-      allowedProjects: ["meeting"]
-    }
-  ];
+    // 2. DEFAULT USERS CONFIGURATION
+    const DEFAULT_USERS = [
+      {
+        username: "admin",
+        password: "btrc@admin2026",
+        name: "সিস্টেম অ্যাডমিন",
+        role: "admin",
+        allowedProjects: ["meeting", "sim", "penalty", "inspection"]
+      },
+      {
+        username: "director",
+        password: "ei@director",
+        name: "পরিচালক (ইএন্ডআই)",
+        role: "director",
+        allowedProjects: ["meeting", "sim", "penalty", "inspection"]
+      },
+      {
+        username: "officer",
+        password: "btrc@inspect",
+        name: "পরিদর্শন কর্মকর্তা",
+        role: "officer",
+        allowedProjects: ["meeting", "sim", "penalty", "inspection"]
+      },
+      {
+        username: "viewer",
+        password: "btrc@view123",
+        name: "সাধারণ ভিউয়ার",
+        role: "viewer",
+        allowedProjects: ["meeting"]
+      }
+    ];
 
-  // Storage Keys
-  const STORAGE_KEY_USERS = "btrc_ei_users_db_v1";
-  const STORAGE_KEY_SESSION = "btrc_ei_session_v1";
+    // Storage Keys
+    const STORAGE_KEY_USERS = "btrc_ei_users_db_v1";
+    const STORAGE_KEY_SESSION = "btrc_ei_session_v1";
 
-  // Active state
-  let currentUser = null;
+    // Active state
+    let currentUser = null;
 
-  // Initialize System
-  document.addEventListener("DOMContentLoaded", () => {
-    initUsersDB();
-    initCardContextMenu();
-    checkSession();
-  });
+    // Initialize System
+    document.addEventListener("DOMContentLoaded", () => {
+      initUsersDB();
+      initCardContextMenu();
+      checkSession();
+    });
 
-  // Init DB in LocalStorage
-  function initUsersDB() {
-    const existing = localStorage.getItem(STORAGE_KEY_USERS);
-    if (!existing) {
-      localStorage.setItem(STORAGE_KEY_USERS, JSON.stringify(DEFAULT_USERS));
-    }
-  }
-
-  function getUsersDB() {
-    try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY_USERS)) || DEFAULT_USERS;
-    } catch(e) {
-      return DEFAULT_USERS;
-    }
-  }
-
-  function saveUsersDB(users) {
-    localStorage.setItem(STORAGE_KEY_USERS, JSON.stringify(users));
-  }
-
-  // Session & Access Mode Check
-  function checkSession() {
-    if (!AUTH_ENABLED) {
-      // Open mode: Hide login modal, header auth bar & notice banner
-      const overlay = document.getElementById("authOverlay");
-      if (overlay) overlay.style.display = "none";
-      const headerBar = document.getElementById("headerAuthBar");
-      if (headerBar) headerBar.style.display = "none";
-      const notice = document.getElementById("accessNotice");
-      if (notice) notice.style.display = "none";
-
-      // Unlock all 4 cards for universal access
-      ALL_PROJECT_KEYS.forEach(pid => {
-        const card = document.getElementById(`card-${pid}`);
-        const tag = document.getElementById(`tag-${pid}`);
-        if (card) card.classList.remove("locked");
-        const actionSpan = document.getElementById(`action-text-${pid}`);
-        const actionIco = document.getElementById(`action-ico-${pid}`);
-        if (actionSpan) actionSpan.textContent = "প্রবেশ করুন";
-        if (actionIco) actionIco.className = "fas fa-arrow-right";
-        if (tag && DEFAULT_PROJECT_TAGS[pid]) {
-          tag.className = `tag ${DEFAULT_PROJECT_TAGS[pid].class}`;
-          tag.textContent = DEFAULT_PROJECT_TAGS[pid].text;
-        }
-      });
-      return;
+    // Init DB in LocalStorage
+    function initUsersDB() {
+      const existing = localStorage.getItem(STORAGE_KEY_USERS);
+      if (!existing) {
+        localStorage.setItem(STORAGE_KEY_USERS, JSON.stringify(DEFAULT_USERS));
+      }
     }
 
-    const session = localStorage.getItem(STORAGE_KEY_SESSION) || sessionStorage.getItem(STORAGE_KEY_SESSION);
-    if (session) {
+    function getUsersDB() {
       try {
-        const user = JSON.parse(session);
-        // Validate user still exists
-        const dbUsers = getUsersDB();
-        const found = dbUsers.find(u => u.username.toLowerCase() === user.username.toLowerCase());
-        if (found) {
-          currentUser = found;
-          applyAuthenticatedUI();
-          hideLoginOverlay();
-          return;
-        }
-      } catch(e) {}
+        return JSON.parse(localStorage.getItem(STORAGE_KEY_USERS)) || DEFAULT_USERS;
+      } catch (e) {
+        return DEFAULT_USERS;
+      }
     }
-    showLoginOverlay();
-  }
 
-  function showLoginOverlay() {
-    if (!AUTH_ENABLED) return;
-    document.getElementById("authOverlay").style.display = "flex";
-    document.getElementById("headerAuthBar").style.display = "none";
-    document.getElementById("accessNotice").style.display = "none";
-  }
+    function saveUsersDB(users) {
+      localStorage.setItem(STORAGE_KEY_USERS, JSON.stringify(users));
+    }
 
-  function hideLoginOverlay() {
-    document.getElementById("authOverlay").style.display = "none";
-    if (AUTH_ENABLED) {
-      document.getElementById("headerAuthBar").style.display = "flex";
-      document.getElementById("accessNotice").style.display = "flex";
-    } else {
+    // Session & Access Mode Check
+    function checkSession() {
+      if (!AUTH_ENABLED) {
+        // Open mode: Hide login modal, header auth bar & notice banner
+        const overlay = document.getElementById("authOverlay");
+        if (overlay) overlay.style.display = "none";
+        const headerBar = document.getElementById("headerAuthBar");
+        if (headerBar) headerBar.style.display = "none";
+        const notice = document.getElementById("accessNotice");
+        if (notice) notice.style.display = "none";
+
+        // Unlock all 4 cards for universal access
+        ALL_PROJECT_KEYS.forEach(pid => {
+          const card = document.getElementById(`card-${pid}`);
+          const tag = document.getElementById(`tag-${pid}`);
+          if (card) card.classList.remove("locked");
+          const actionSpan = document.getElementById(`action-text-${pid}`);
+          const actionIco = document.getElementById(`action-ico-${pid}`);
+          if (actionSpan) actionSpan.textContent = "প্রবেশ করুন";
+          if (actionIco) actionIco.className = "fas fa-arrow-right";
+          if (tag && DEFAULT_PROJECT_TAGS[pid]) {
+            tag.className = `tag ${DEFAULT_PROJECT_TAGS[pid].class}`;
+            tag.textContent = DEFAULT_PROJECT_TAGS[pid].text;
+          }
+        });
+        return;
+      }
+
+      const session = localStorage.getItem(STORAGE_KEY_SESSION) || sessionStorage.getItem(STORAGE_KEY_SESSION);
+      if (session) {
+        try {
+          const user = JSON.parse(session);
+          // Validate user still exists
+          const dbUsers = getUsersDB();
+          const found = dbUsers.find(u => u.username.toLowerCase() === user.username.toLowerCase());
+          if (found) {
+            currentUser = found;
+            applyAuthenticatedUI();
+            hideLoginOverlay();
+            return;
+          }
+        } catch (e) { }
+      }
+      showLoginOverlay();
+    }
+
+    function showLoginOverlay() {
+      if (!AUTH_ENABLED) return;
+      document.getElementById("authOverlay").style.display = "flex";
       document.getElementById("headerAuthBar").style.display = "none";
       document.getElementById("accessNotice").style.display = "none";
     }
-  }
 
-  // Handle Login
-  function handleLogin() {
-    const usernameInput = document.getElementById("loginUsername").value.trim().toLowerCase();
-    const passwordInput = document.getElementById("loginPassword").value.trim();
-    const errorBox = document.getElementById("loginError");
-    const errorText = document.getElementById("loginErrorText");
-
-    errorBox.style.display = "none";
-
-    const users = getUsersDB();
-    const user = users.find(u => u.username.toLowerCase() === usernameInput && u.password === passwordInput);
-
-    if (user) {
-      currentUser = user;
-      sessionStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(user));
-      localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(user)); // Persistence
-      
-      document.getElementById("loginUsername").value = "";
-      document.getElementById("loginPassword").value = "";
-      
-      applyAuthenticatedUI();
-      hideLoginOverlay();
-    } else {
-      errorBox.style.display = "flex";
-      errorText.textContent = "ভুল ইউজারনেম অথবা পাসওয়ার্ড! অনুগ্রহ করে পুনরায় চেষ্টা করুন।";
-    }
-  }
-
-  // Apply UI according to user role & permissions
-  function applyAuthenticatedUI() {
-    if (!currentUser) return;
-
-    // Header updates
-    document.getElementById("headerUserName").textContent = currentUser.name || currentUser.username;
-    const roleBadge = document.getElementById("headerUserRole");
-    roleBadge.textContent = currentUser.role.toUpperCase();
-    roleBadge.className = `role-badge ${currentUser.role}`;
-
-    // Admin Panel Button
-    const btnAdmin = document.getElementById("btnAdminPanel");
-    if (currentUser.role === 'admin') {
-      btnAdmin.style.display = "inline-flex";
-    } else {
-      btnAdmin.style.display = "none";
-    }
-
-    // Notice update
-    document.getElementById("accessNoticeText").textContent = `স্বাগতম, ${currentUser.name} (${currentUser.role.toUpperCase()})! আপনার অনুমোদিত প্রজেক্টসমূহ আনলক করা হয়েছে।`;
-
-    // Cards permission and tags update
-    ALL_PROJECT_KEYS.forEach(pid => {
-      const card = document.getElementById(`card-${pid}`);
-      const tag = document.getElementById(`tag-${pid}`);
-      const isAllowed = currentUser.allowedProjects && currentUser.allowedProjects.includes(pid);
-
-      if (isAllowed) {
-        card.classList.remove("locked");
-        const actionSpan = document.getElementById(`action-text-${pid}`);
-        const actionIco = document.getElementById(`action-ico-${pid}`);
-        if (actionSpan) actionSpan.textContent = "প্রবেশ করুন";
-        if (actionIco) actionIco.className = "fas fa-arrow-right";
-        if (tag) {
-          tag.className = `tag ${DEFAULT_PROJECT_TAGS[pid].class}`;
-          tag.textContent = DEFAULT_PROJECT_TAGS[pid].text;
-        }
+    function hideLoginOverlay() {
+      document.getElementById("authOverlay").style.display = "none";
+      if (AUTH_ENABLED) {
+        document.getElementById("headerAuthBar").style.display = "flex";
+        document.getElementById("accessNotice").style.display = "flex";
       } else {
-        card.classList.add("locked");
-        const actionSpan = document.getElementById(`action-text-${pid}`);
-        const actionIco = document.getElementById(`action-ico-${pid}`);
-        if (actionSpan) actionSpan.textContent = "অনুমতি নেই (লকড)";
-        if (actionIco) actionIco.className = "fas fa-lock";
-        if (tag) {
-          tag.className = "tag t-gy";
-          tag.innerHTML = `<i class="fas fa-lock" style="font-size:0.6rem"></i> Restricted`;
+        document.getElementById("headerAuthBar").style.display = "none";
+        document.getElementById("accessNotice").style.display = "none";
+      }
+    }
+
+    // Handle Login
+    function handleLogin() {
+      const usernameInput = document.getElementById("loginUsername").value.trim().toLowerCase();
+      const passwordInput = document.getElementById("loginPassword").value.trim();
+      const errorBox = document.getElementById("loginError");
+      const errorText = document.getElementById("loginErrorText");
+
+      errorBox.style.display = "none";
+
+      const users = getUsersDB();
+      const user = users.find(u => u.username.toLowerCase() === usernameInput && u.password === passwordInput);
+
+      if (user) {
+        currentUser = user;
+        sessionStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(user));
+        localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(user)); // Persistence
+
+        document.getElementById("loginUsername").value = "";
+        document.getElementById("loginPassword").value = "";
+
+        applyAuthenticatedUI();
+        hideLoginOverlay();
+      } else {
+        errorBox.style.display = "flex";
+        errorText.textContent = "ভুল ইউজারনেম অথবা পাসওয়ার্ড! অনুগ্রহ করে পুনরায় চেষ্টা করুন।";
+      }
+    }
+
+    // Apply UI according to user role & permissions
+    function applyAuthenticatedUI() {
+      if (!currentUser) return;
+
+      // Header updates
+      document.getElementById("headerUserName").textContent = currentUser.name || currentUser.username;
+      const roleBadge = document.getElementById("headerUserRole");
+      roleBadge.textContent = currentUser.role.toUpperCase();
+      roleBadge.className = `role-badge ${currentUser.role}`;
+
+      // Admin Panel Button
+      const btnAdmin = document.getElementById("btnAdminPanel");
+      if (currentUser.role === 'admin') {
+        btnAdmin.style.display = "inline-flex";
+      } else {
+        btnAdmin.style.display = "none";
+      }
+
+      // Notice update
+      document.getElementById("accessNoticeText").textContent = `স্বাগতম, ${currentUser.name} (${currentUser.role.toUpperCase()})! আপনার অনুমোদিত প্রজেক্টসমূহ আনলক করা হয়েছে।`;
+
+      // Cards permission and tags update
+      ALL_PROJECT_KEYS.forEach(pid => {
+        const card = document.getElementById(`card-${pid}`);
+        const tag = document.getElementById(`tag-${pid}`);
+        const isAllowed = currentUser.allowedProjects && currentUser.allowedProjects.includes(pid);
+
+        if (isAllowed) {
+          card.classList.remove("locked");
+          const actionSpan = document.getElementById(`action-text-${pid}`);
+          const actionIco = document.getElementById(`action-ico-${pid}`);
+          if (actionSpan) actionSpan.textContent = "প্রবেশ করুন";
+          if (actionIco) actionIco.className = "fas fa-arrow-right";
+          if (tag) {
+            tag.className = `tag ${DEFAULT_PROJECT_TAGS[pid].class}`;
+            tag.textContent = DEFAULT_PROJECT_TAGS[pid].text;
+          }
+        } else {
+          card.classList.add("locked");
+          const actionSpan = document.getElementById(`action-text-${pid}`);
+          const actionIco = document.getElementById(`action-ico-${pid}`);
+          if (actionSpan) actionSpan.textContent = "অনুমতি নেই (লকড)";
+          if (actionIco) actionIco.className = "fas fa-lock";
+          if (tag) {
+            tag.className = "tag t-gy";
+            tag.innerHTML = `<i class="fas fa-lock" style="font-size:0.6rem"></i> Restricted`;
+          }
+        }
+      });
+    }
+
+    // Decryption & Project Launch
+    function decryptUrl(cipherText) {
+      try {
+        return atob(cipherText);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    let contextTargetProjectId = null;
+
+    // Setup right-click on all project cards
+    function initCardContextMenu() {
+      ALL_PROJECT_KEYS.forEach(pid => {
+        const card = document.getElementById(`card-${pid}`);
+        if (!card) return;
+
+        card.addEventListener("contextmenu", (e) => {
+          e.preventDefault();
+          showCardContextMenu(e, pid);
+        });
+      });
+
+      // Close menu when clicking outside or scrolling
+      document.addEventListener("click", () => {
+        hideCardContextMenu();
+      });
+      window.addEventListener("scroll", () => {
+        hideCardContextMenu();
+      }, true);
+    }
+
+    function showCardContextMenu(e, projectId) {
+      if (AUTH_ENABLED && !currentUser) {
+        showLoginOverlay();
+        return;
+      }
+
+      if (AUTH_ENABLED && currentUser) {
+        const isAllowed = currentUser.allowedProjects && currentUser.allowedProjects.includes(projectId);
+        if (!isAllowed) {
+          alert(`⚠️ দুঃখিত! '${PROJECT_TITLES[projectId]}' পোর্টালে আপনার প্রবেশের অনুমতি নেই।`);
+          return;
         }
       }
-    });
-  }
 
-  // Decryption & Project Launch
-  function decryptUrl(cipherText) {
-    try {
-      return atob(cipherText);
-    } catch(e) {
-      return null;
-    }
-  }
+      contextTargetProjectId = projectId;
+      const menu = document.getElementById("cardContextMenu");
+      document.getElementById("contextMenuTitle").textContent = PROJECT_TITLES[projectId];
 
-  let contextTargetProjectId = null;
+      const x = Math.min(e.clientX, window.innerWidth - 250);
+      const y = Math.min(e.clientY, window.innerHeight - 120);
 
-  // Setup right-click on all project cards
-  function initCardContextMenu() {
-    ALL_PROJECT_KEYS.forEach(pid => {
-      const card = document.getElementById(`card-${pid}`);
-      if (!card) return;
-
-      card.addEventListener("contextmenu", (e) => {
-        e.preventDefault();
-        showCardContextMenu(e, pid);
-      });
-    });
-
-    // Close menu when clicking outside or scrolling
-    document.addEventListener("click", () => {
-      hideCardContextMenu();
-    });
-    window.addEventListener("scroll", () => {
-      hideCardContextMenu();
-    }, true);
-  }
-
-  function showCardContextMenu(e, projectId) {
-    if (AUTH_ENABLED && !currentUser) {
-      showLoginOverlay();
-      return;
+      menu.style.left = `${Math.max(10, x)}px`;
+      menu.style.top = `${Math.max(10, y)}px`;
+      menu.style.display = "flex";
     }
 
-    if (AUTH_ENABLED && currentUser) {
-      const isAllowed = currentUser.allowedProjects && currentUser.allowedProjects.includes(projectId);
-      if (!isAllowed) {
-        alert(`⚠️ দুঃখিত! '${PROJECT_TITLES[projectId]}' পোর্টালে আপনার প্রবেশের অনুমতি নেই।`);
-        return;
+    function hideCardContextMenu() {
+      const menu = document.getElementById("cardContextMenu");
+      if (menu) menu.style.display = "none";
+    }
+
+    function handleContextMenuAction(type) {
+      if (!contextTargetProjectId) return;
+      const cipher = CIPHER_STORE[contextTargetProjectId];
+      const targetUrl = decryptUrl(cipher);
+      hideCardContextMenu();
+
+      if (!targetUrl) return;
+
+      if (type === 'newTab') {
+        window.open(targetUrl, "_blank", "noopener,noreferrer");
+      } else {
+        window.location.href = targetUrl;
       }
     }
 
-    contextTargetProjectId = projectId;
-    const menu = document.getElementById("cardContextMenu");
-    document.getElementById("contextMenuTitle").textContent = PROJECT_TITLES[projectId];
-
-    const x = Math.min(e.clientX, window.innerWidth - 250);
-    const y = Math.min(e.clientY, window.innerHeight - 120);
-
-    menu.style.left = `${Math.max(10, x)}px`;
-    menu.style.top = `${Math.max(10, y)}px`;
-    menu.style.display = "flex";
-  }
-
-  function hideCardContextMenu() {
-    const menu = document.getElementById("cardContextMenu");
-    if (menu) menu.style.display = "none";
-  }
-
-  function handleContextMenuAction(type) {
-    if (!contextTargetProjectId) return;
-    const cipher = CIPHER_STORE[contextTargetProjectId];
-    const targetUrl = decryptUrl(cipher);
-    hideCardContextMenu();
-
-    if (!targetUrl) return;
-
-    if (type === 'newTab') {
-      window.open(targetUrl, "_blank", "noopener,noreferrer");
-    } else {
-      window.location.href = targetUrl;
-    }
-  }
-
-  function handleCardClick(projectId, event) {
-    if (AUTH_ENABLED && !currentUser) {
-      showLoginOverlay();
-      return;
-    }
-
-    if (AUTH_ENABLED && currentUser) {
-      const isAllowed = currentUser.allowedProjects && currentUser.allowedProjects.includes(projectId);
-      if (!isAllowed) {
-        alert(`⚠️ দুঃখিত! '${PROJECT_TITLES[projectId]}' পোর্টালে আপনার প্রবেশের অনুমতি নেই।\nপ্রয়োজনে অ্যাডমিনের সাথে যোগাযোগ করুন।`);
+    function handleCardClick(projectId, event) {
+      if (AUTH_ENABLED && !currentUser) {
+        showLoginOverlay();
         return;
+      }
+
+      if (AUTH_ENABLED && currentUser) {
+        const isAllowed = currentUser.allowedProjects && currentUser.allowedProjects.includes(projectId);
+        if (!isAllowed) {
+          alert(`⚠️ দুঃখিত! '${PROJECT_TITLES[projectId]}' পোর্টালে আপনার প্রবেশের অনুমতি নেই।\nপ্রয়োজনে অ্যাডমিনের সাথে যোগাযোগ করুন।`);
+          return;
+        }
+      }
+
+      const cipher = CIPHER_STORE[projectId];
+      if (!cipher) {
+        alert(`ℹ️ '${PROJECT_TITLES[projectId] || projectId}' পোর্টালটির লিংক এখনো যুক্ত করা হয়নি।`);
+        return;
+      }
+
+      const targetUrl = decryptUrl(cipher);
+      if (!targetUrl) {
+        alert("ডিক্রিপশন ত্রুটি ঘটেছে!");
+        return;
+      }
+
+      // If Ctrl key or Middle click was pressed, open in new tab
+      if (event && (event.ctrlKey || event.metaKey || event.button === 1)) {
+        window.open(targetUrl, "_blank", "noopener,noreferrer");
+      } else {
+        // Normal click opens cleanly in current tab
+        window.location.href = targetUrl;
       }
     }
 
-    const cipher = CIPHER_STORE[projectId];
-    if (!cipher) {
-      alert(`ℹ️ '${PROJECT_TITLES[projectId] || projectId}' পোর্টালটির লিংক এখনো যুক্ত করা হয়নি।`);
-      return;
+    // Logout
+    function performLogout() {
+      if (confirm("আপনি কি নিশ্চিতভাবে লগআউট করতে চান?")) {
+        currentUser = null;
+        sessionStorage.removeItem(STORAGE_KEY_SESSION);
+        localStorage.removeItem(STORAGE_KEY_SESSION);
+        showLoginOverlay();
+      }
     }
 
-    const targetUrl = decryptUrl(cipher);
-    if (!targetUrl) {
-      alert("ডিক্রিপশন ত্রুটি ঘটেছে!");
-      return;
+    // Password Visibility Toggle
+    function togglePasswordVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const icon = btn.querySelector("i");
+      if (input.type === "password") {
+        input.type = "text";
+        icon.className = "fas fa-eye-slash";
+      } else {
+        input.type = "password";
+        icon.className = "fas fa-eye";
+      }
     }
 
-    // If Ctrl key or Middle click was pressed, open in new tab
-    if (event && (event.ctrlKey || event.metaKey || event.button === 1)) {
-      window.open(targetUrl, "_blank", "noopener,noreferrer");
-    } else {
-      // Normal click opens cleanly in current tab
-      window.location.href = targetUrl;
+    // Modal Helpers
+    function closeModal(modalId) {
+      document.getElementById(modalId).style.display = "none";
     }
-  }
 
-  // Logout
-  function performLogout() {
-    if (confirm("আপনি কি নিশ্চিতভাবে লগআউট করতে চান?")) {
-      currentUser = null;
-      sessionStorage.removeItem(STORAGE_KEY_SESSION);
-      localStorage.removeItem(STORAGE_KEY_SESSION);
-      showLoginOverlay();
+    function openModal(modalId) {
+      document.getElementById(modalId).style.display = "flex";
     }
-  }
 
-  // Password Visibility Toggle
-  function togglePasswordVisibility(inputId, btn) {
-    const input = document.getElementById(inputId);
-    const icon = btn.querySelector("i");
-    if (input.type === "password") {
-      input.type = "text";
-      icon.className = "fas fa-eye-slash";
-    } else {
-      input.type = "password";
-      icon.className = "fas fa-eye";
+    // Admin Modal Management
+    function openAdminModal() {
+      if (!currentUser || currentUser.role !== 'admin') {
+        alert("শুধুমাত্র অ্যাডমিন ইউজার এই প্যানেলে প্রবেশ করতে পারেন!");
+        return;
+      }
+      renderUsersTable();
+      openModal("adminModal");
     }
-  }
 
-  // Modal Helpers
-  function closeModal(modalId) {
-    document.getElementById(modalId).style.display = "none";
-  }
+    // Render User Table with Clickable Permission Toggles
+    function renderUsersTable() {
+      const tbody = document.getElementById("userTableBody");
+      const users = getUsersDB();
+      tbody.innerHTML = "";
 
-  function openModal(modalId) {
-    document.getElementById(modalId).style.display = "flex";
-  }
+      users.forEach((user) => {
+        const tr = document.createElement("tr");
+        const isSelf = user.username.toLowerCase() === currentUser.username.toLowerCase();
 
-  // Admin Modal Management
-  function openAdminModal() {
-    if (!currentUser || currentUser.role !== 'admin') {
-      alert("শুধুমাত্র অ্যাডমিন ইউজার এই প্যানেলে প্রবেশ করতে পারেন!");
-      return;
-    }
-    renderUsersTable();
-    openModal("adminModal");
-  }
+        const userProjects = user.allowedProjects || [];
 
-  // Render User Table with Clickable Permission Toggles
-  function renderUsersTable() {
-    const tbody = document.getElementById("userTableBody");
-    const users = getUsersDB();
-    tbody.innerHTML = "";
-
-    users.forEach((user) => {
-      const tr = document.createElement("tr");
-      const isSelf = user.username.toLowerCase() === currentUser.username.toLowerCase();
-      
-      const userProjects = user.allowedProjects || [];
-
-      // Generate Clickable Toggles for each of the 4 projects
-      const togglesHtml = ALL_PROJECT_KEYS.map(pKey => {
-        const isGranted = userProjects.includes(pKey);
-        const label = PROJECT_LABELS[pKey] || pKey;
-        if (isGranted) {
-          return `
+        // Generate Clickable Toggles for each of the 4 projects
+        const togglesHtml = ALL_PROJECT_KEYS.map(pKey => {
+          const isGranted = userProjects.includes(pKey);
+          const label = PROJECT_LABELS[pKey] || pKey;
+          if (isGranted) {
+            return `
             <span class="perm-pill active" onclick="toggleUserProject('${user.username}', '${pKey}')" title="ক্লিক করলে '${label}' এক্সেস বন্ধ হবে">
               <i class="fas fa-check"></i> ${label}
             </span>
           `;
-        } else {
-          return `
+          } else {
+            return `
             <span class="perm-pill inactive" onclick="toggleUserProject('${user.username}', '${pKey}')" title="ক্লিক করলে '${label}' এক্সেস চালু হবে">
               <i class="fas fa-plus"></i> ${label}
             </span>
           `;
-        }
-      }).join("");
+          }
+        }).join("");
 
-      tr.innerHTML = `
+        tr.innerHTML = `
         <td>
           <div style="font-weight:600; color:#0f172a;">${user.name || user.username}</div>
           <div style="font-size:0.75rem; color:#64748b;">@${user.username}</div>
@@ -1871,190 +2003,196 @@
           </div>
         </td>
       `;
-      tbody.appendChild(tr);
-    });
-  }
-
-  // One-Click Toggle Permission Function
-  function toggleUserProject(targetUsername, projectId) {
-    let users = getUsersDB();
-    const user = users.find(u => u.username.toLowerCase() === targetUsername.toLowerCase());
-    if (!user) return;
-
-    if (!user.allowedProjects) user.allowedProjects = [];
-
-    const index = user.allowedProjects.indexOf(projectId);
-    if (index > -1) {
-      user.allowedProjects.splice(index, 1);
-    } else {
-      user.allowedProjects.push(projectId);
+        tbody.appendChild(tr);
+      });
     }
 
-    saveUsersDB(users);
-
-    // If currently logged in user is being modified, update live session
-    if (currentUser && currentUser.username.toLowerCase() === targetUsername.toLowerCase()) {
-      currentUser = user;
-      sessionStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(currentUser));
-      localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(currentUser));
-      applyAuthenticatedUI();
-    }
-
-    renderUsersTable();
-  }
-
-  // Sync Checkboxes when Role changes in Add User Form
-  function onRoleDropdownChange() {
-    const role = document.getElementById("newRole").value;
-    const isFull = (role === 'admin' || role === 'director' || role === 'officer');
-    document.getElementById("perm_meeting").checked = true;
-    document.getElementById("perm_sim").checked = isFull;
-    document.getElementById("perm_penalty").checked = isFull;
-    document.getElementById("perm_inspection").checked = isFull;
-  }
-
-  // Admin: Add New User
-  function handleAddNewUser() {
-    const username = document.getElementById("newUsername").value.trim().toLowerCase();
-    const password = document.getElementById("newPassword").value.trim();
-    const role = document.getElementById("newRole").value;
-
-    if (!username || !password) return;
-
-    let users = getUsersDB();
-    if (users.some(u => u.username.toLowerCase() === username)) {
-      alert("এই ইউজারনেমটি ইতিমধ্যে বিদ্যমান!");
-      return;
-    }
-
-    // Collect custom allowed projects from checkboxes
-    const allowed = [];
-    if (document.getElementById("perm_meeting").checked) allowed.push("meeting");
-    if (document.getElementById("perm_sim").checked) allowed.push("sim");
-    if (document.getElementById("perm_penalty").checked) allowed.push("penalty");
-    if (document.getElementById("perm_inspection").checked) allowed.push("inspection");
-
-    const newUser = {
-      username: username,
-      password: password,
-      name: username.toUpperCase(),
-      role: role,
-      allowedProjects: allowed
-    };
-
-    users.push(newUser);
-    saveUsersDB(users);
-    
-    document.getElementById("newUsername").value = "";
-    document.getElementById("newPassword").value = "";
-    renderUsersTable();
-    alert(`ইউজার '@${username}' সফলভাবে তৈরি হয়েছে!`);
-  }
-
-  // Admin: Reset Password for a User
-  function adminResetPassword(targetUsername) {
-    const users = getUsersDB();
-    const user = users.find(u => u.username.toLowerCase() === targetUsername.toLowerCase());
-    if (!user) return;
-
-    const newPass = prompt(`ইউজার '@${targetUsername}' এর বর্তমান পাসওয়ার্ড: [${user.password}]\n\nনতুন পাসওয়ার্ড লিখুন:`, user.password);
-    if (newPass && newPass.trim().length > 0) {
-      user.password = newPass.trim();
-      saveUsersDB(users);
-      renderUsersTable();
-      alert(`ইউজার '@${targetUsername}' এর পাসওয়ার্ড সফলভাবে আপডেট করা হয়েছে!`);
-    }
-  }
-
-  // Admin: Delete User
-  function adminDeleteUser(targetUsername) {
-    if (confirm(`আপনি কি নিশ্চিতভাবে ইউজার '@${targetUsername}' মুছে ফেলতে চান?`)) {
+    // One-Click Toggle Permission Function
+    function toggleUserProject(targetUsername, projectId) {
       let users = getUsersDB();
-      users = users.filter(u => u.username.toLowerCase() !== targetUsername.toLowerCase());
+      const user = users.find(u => u.username.toLowerCase() === targetUsername.toLowerCase());
+      if (!user) return;
+
+      if (!user.allowedProjects) user.allowedProjects = [];
+
+      const index = user.allowedProjects.indexOf(projectId);
+      if (index > -1) {
+        user.allowedProjects.splice(index, 1);
+      } else {
+        user.allowedProjects.push(projectId);
+      }
+
       saveUsersDB(users);
+
+      // If currently logged in user is being modified, update live session
+      if (currentUser && currentUser.username.toLowerCase() === targetUsername.toLowerCase()) {
+        currentUser = user;
+        sessionStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(currentUser));
+        localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(currentUser));
+        applyAuthenticatedUI();
+      }
+
       renderUsersTable();
     }
-  }
 
-  // Reset Users DB to Default
-  function resetUsersToDefault() {
-    if (confirm("আপনি কি নিশ্চিতভাবে সকল ইউজার তথ্য ডিফল্ট ফ্যাক্টরি সেটিংসে রিসেট করতে চান?")) {
-      saveUsersDB(DEFAULT_USERS);
-      renderUsersTable();
-      alert("ইউজার ডেটাবেজ সফলভাবে ফ্যাক্টরি সেটিংসে রিসেট হয়েছে!");
-    }
-  }
-
-  // Self-Service: Change Password
-  function openChangePasswordModal() {
-    document.getElementById("currentPassInput").value = "";
-    document.getElementById("newPassInput").value = "";
-    document.getElementById("confirmPassInput").value = "";
-    openModal("changePassModal");
-  }
-
-  function handleChangePassword() {
-    if (!currentUser) return;
-
-    const currentPass = document.getElementById("currentPassInput").value.trim();
-    const newPass = document.getElementById("newPassInput").value.trim();
-    const confirmPass = document.getElementById("confirmPassInput").value.trim();
-
-    if (currentUser.password !== currentPass) {
-      alert("বর্তমান পাসওয়ার্ড সঠিক নয়!");
-      return;
+    // Sync Checkboxes when Role changes in Add User Form
+    function onRoleDropdownChange() {
+      const role = document.getElementById("newRole").value;
+      const isFull = (role === 'admin' || role === 'director' || role === 'officer');
+      document.getElementById("perm_meeting").checked = true;
+      document.getElementById("perm_sim").checked = isFull;
+      document.getElementById("perm_penalty").checked = isFull;
+      document.getElementById("perm_inspection").checked = isFull;
     }
 
-    if (newPass.length < 4) {
-      alert("নতুন পাসওয়ার্ড কমপক্ষে ৪ অক্ষরের হতে হবে!");
-      return;
-    }
+    // Admin: Add New User
+    function handleAddNewUser() {
+      const username = document.getElementById("newUsername").value.trim().toLowerCase();
+      const password = document.getElementById("newPassword").value.trim();
+      const role = document.getElementById("newRole").value;
 
-    if (newPass !== confirmPass) {
-      alert("নতুন পাসওয়ার্ড দুটি মেলেনি!");
-      return;
-    }
+      if (!username || !password) return;
 
-    let users = getUsersDB();
-    const userInDb = users.find(u => u.username.toLowerCase() === currentUser.username.toLowerCase());
-    if (userInDb) {
-      userInDb.password = newPass;
-      currentUser.password = newPass;
+      let users = getUsersDB();
+      if (users.some(u => u.username.toLowerCase() === username)) {
+        alert("এই ইউজারনেমটি ইতিমধ্যে বিদ্যমান!");
+        return;
+      }
+
+      // Collect custom allowed projects from checkboxes
+      const allowed = [];
+      if (document.getElementById("perm_meeting").checked) allowed.push("meeting");
+      if (document.getElementById("perm_sim").checked) allowed.push("sim");
+      if (document.getElementById("perm_penalty").checked) allowed.push("penalty");
+      if (document.getElementById("perm_inspection").checked) allowed.push("inspection");
+
+      const newUser = {
+        username: username,
+        password: password,
+        name: username.toUpperCase(),
+        role: role,
+        allowedProjects: allowed
+      };
+
+      users.push(newUser);
       saveUsersDB(users);
-      sessionStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(currentUser));
-      localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(currentUser));
-      closeModal("changePassModal");
-      alert("আপনার পাসওয়ার্ড সফলভাবে পরিবর্তন করা হয়েছে!");
-    }
-  }
 
-  // Emergency / Forgot Password Master Recovery
-  function openRecoveryModal() {
-    document.getElementById("recoveryMasterKey").value = "";
-    document.getElementById("recoveryTargetUser").value = "";
-    document.getElementById("recoveryNewPass").value = "";
-    openModal("recoveryModal");
-  }
-
-  function handleMasterRecovery() {
-    const masterKey = document.getElementById("recoveryMasterKey").value.trim();
-    const targetUser = document.getElementById("recoveryTargetUser").value.trim().toLowerCase();
-    const newPass = document.getElementById("recoveryNewPass").value.trim();
-
-    if (masterKey !== MASTER_RECOVERY_KEY) {
-      alert("ভুল মাস্টার রিকভারি কী! অনুগ্রহ করে সঠিক কি প্রদান করুন।");
-      return;
+      document.getElementById("newUsername").value = "";
+      document.getElementById("newPassword").value = "";
+      renderUsersTable();
+      alert(`ইউজার '@${username}' সফলভাবে তৈরি হয়েছে!`);
     }
 
-    let users = getUsersDB();
-    const user = users.find(u => u.username.toLowerCase() === targetUser);
+    // Admin: Reset Password for a User
+    function adminResetPassword(targetUsername) {
+      const users = getUsersDB();
+      const user = users.find(u => u.username.toLowerCase() === targetUsername.toLowerCase());
+      if (!user) return;
 
-    if (!user) {
-      alert(`ইউজার '@${targetUser}' খুঁজে পাওয়া যায়নি!`);
-      return;
+      const newPass = prompt(`ইউজার '@${targetUsername}' এর বর্তমান পাসওয়ার্ড: [${user.password}]\n\nনতুন পাসওয়ার্ড লিখুন:`, user.password);
+      if (newPass && newPass.trim().length > 0) {
+        user.password = newPass.trim();
+        saveUsersDB(users);
+        renderUsersTable();
+        alert(`ইউজার '@${targetUsername}' এর পাসওয়ার্ড সফলভাবে আপডেট করা হয়েছে!`);
+      }
     }
 
-    user.password = newPass;
-    saveUsersDB(users);
-    closeModal("recoveryModal");
-    alert(`ইউজার '@${targetUser}' এর পাসওয়ার্ড সফলভাবে রিসেট করা হয়েছে!\nনতুন পা�
+    // Admin: Delete User
+    function adminDeleteUser(targetUsername) {
+      if (confirm(`আপনি কি নিশ্চিতভাবে ইউজার '@${targetUsername}' মুছে ফেলতে চান?`)) {
+        let users = getUsersDB();
+        users = users.filter(u => u.username.toLowerCase() !== targetUsername.toLowerCase());
+        saveUsersDB(users);
+        renderUsersTable();
+      }
+    }
+
+    // Reset Users DB to Default
+    function resetUsersToDefault() {
+      if (confirm("আপনি কি নিশ্চিতভাবে সকল ইউজার তথ্য ডিফল্ট ফ্যাক্টরি সেটিংসে রিসেট করতে চান?")) {
+        saveUsersDB(DEFAULT_USERS);
+        renderUsersTable();
+        alert("ইউজার ডেটাবেজ সফলভাবে ফ্যাক্টরি সেটিংসে রিসেট হয়েছে!");
+      }
+    }
+
+    // Self-Service: Change Password
+    function openChangePasswordModal() {
+      document.getElementById("currentPassInput").value = "";
+      document.getElementById("newPassInput").value = "";
+      document.getElementById("confirmPassInput").value = "";
+      openModal("changePassModal");
+    }
+
+    function handleChangePassword() {
+      if (!currentUser) return;
+
+      const currentPass = document.getElementById("currentPassInput").value.trim();
+      const newPass = document.getElementById("newPassInput").value.trim();
+      const confirmPass = document.getElementById("confirmPassInput").value.trim();
+
+      if (currentUser.password !== currentPass) {
+        alert("বর্তমান পাসওয়ার্ড সঠিক নয়!");
+        return;
+      }
+
+      if (newPass.length < 4) {
+        alert("নতুন পাসওয়ার্ড কমপক্ষে ৪ অক্ষরের হতে হবে!");
+        return;
+      }
+
+      if (newPass !== confirmPass) {
+        alert("নতুন পাসওয়ার্ড দুটি মেলেনি!");
+        return;
+      }
+
+      let users = getUsersDB();
+      const userInDb = users.find(u => u.username.toLowerCase() === currentUser.username.toLowerCase());
+      if (userInDb) {
+        userInDb.password = newPass;
+        currentUser.password = newPass;
+        saveUsersDB(users);
+        sessionStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(currentUser));
+        localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(currentUser));
+        closeModal("changePassModal");
+        alert("আপনার পাসওয়ার্ড সফলভাবে পরিবর্তন করা হয়েছে!");
+      }
+    }
+
+    // Emergency / Forgot Password Master Recovery
+    function openRecoveryModal() {
+      document.getElementById("recoveryMasterKey").value = "";
+      document.getElementById("recoveryTargetUser").value = "";
+      document.getElementById("recoveryNewPass").value = "";
+      openModal("recoveryModal");
+    }
+
+    function handleMasterRecovery() {
+      const masterKey = document.getElementById("recoveryMasterKey").value.trim();
+      const targetUser = document.getElementById("recoveryTargetUser").value.trim().toLowerCase();
+      const newPass = document.getElementById("recoveryNewPass").value.trim();
+
+      if (masterKey !== MASTER_RECOVERY_KEY) {
+        alert("ভুল মাস্টার রিকভারি কী! অনুগ্রহ করে সঠিক কি প্রদান করুন।");
+        return;
+      }
+
+      let users = getUsersDB();
+      const user = users.find(u => u.username.toLowerCase() === targetUser);
+
+      if (!user) {
+        alert(`ইউজার '@${targetUser}' খুঁজে পাওয়া যায়নি!`);
+        return;
+      }
+
+      user.password = newPass;
+      saveUsersDB(users);
+      closeModal("recoveryModal");
+      alert(`ইউজার '@${targetUser}' এর পাসওয়ার্ড সফলভাবে রিসেট করা হয়েছে!\nনতুন পাসওয়ার্ড দিয়ে লগইন করুন।`);
+    }
+  </script>
+
+</body>
+</html>
+�
