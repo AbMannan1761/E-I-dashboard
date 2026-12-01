@@ -306,14 +306,16 @@
 
     <div class="tools-grid">
 
-      <!-- 1. DIS (Internal) -->
-      <div class="tool-card" onclick="openDisTool()">
+      <!-- 1. DIS (BTRC) -->
+      <a class="tool-card" href="https://dis.btrc.gov.bd/login" target="_blank" rel="noopener noreferrer">
         <div class="tool-logo-wrap" style="background:linear-gradient(135deg, #006a4e 0%, #003828 100%); border-color:#00503b;">
-          <i class="fas fa-server" style="font-size:1.7rem; color:#ffffff;"></i>
+          <img src="https://www.google.com/s2/favicons?domain=dis.btrc.gov.bd&sz=128" alt="DIS Logo"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <i class="fas fa-server tool-logo-fallback" style="color:#ffffff;"></i>
         </div>
         <div class="tool-name">DIS</div>
-        <span class="tool-domain tool-badge-internal">BTRC Internal</span>
-      </div>
+        <span class="tool-domain tool-badge-internal">dis.btrc.gov.bd</span>
+      </a>
 
       <!-- 2. Looking Glass -->
       <a class="tool-card" href="https://lg.he.net/" target="_blank" rel="noopener noreferrer">
@@ -385,18 +387,5 @@
   <footer>
     <i class="fas fa-shield-halved" style="color:#006a4e"></i> Enforcement &amp; Inspection Directorate &bull; BTRC &bull; &copy; ২০২৬
   </footer>
-
-  <script>
-    // DIS অভ্যন্তরীণ লিংক যুক্ত করতে চাইলে এখানে URL বসান:
-    const DIS_URL = "";
-
-    function openDisTool() {
-      if (DIS_URL) {
-        window.open(DIS_URL, "_blank", "noopener,noreferrer");
-      } else {
-        alert("ℹ️ DIS-এর অভ্যন্তরীণ লিংক এখনো যুক্ত করা হয়নি। লিংক দিলে সাথে সাথে যুক্ত করে দেওয়া হবে।");
-      }
-    }
-  </script>
 </body>
 </html>
