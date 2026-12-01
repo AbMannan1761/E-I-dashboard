@@ -335,10 +335,13 @@
     }
 
     /* Card Themes */
-    .card-navy::before  { background: linear-gradient(90deg, #1e3a8a, #3b82f6); }
-    .card-cyan::before  { background: linear-gradient(90deg, #0e7490, #06b6d4); }
-    .card-red::before   { background: linear-gradient(90deg, #b91c1c, #ef4444); }
-    .card-green::before { background: linear-gradient(90deg, #047857, #10b981); }
+    .card-navy::before   { background: linear-gradient(90deg, #1e3a8a, #3b82f6); }
+    .card-cyan::before   { background: linear-gradient(90deg, #0e7490, #06b6d4); }
+    .card-red::before    { background: linear-gradient(90deg, #b91c1c, #ef4444); }
+    .card-green::before  { background: linear-gradient(90deg, #047857, #10b981); }
+    .card-amber::before  { background: linear-gradient(90deg, #b45309, #f59e0b); }
+    .card-purple::before { background: linear-gradient(90deg, #6d28d9, #8b5cf6); }
+    .card-indigo::before { background: linear-gradient(90deg, #3730a3, #6366f1); }
 
     /* Top Row */
     .card-top {
@@ -367,10 +370,13 @@
       transform: scale(1.06);
     }
 
-    .c-navy  { background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); }
-    .c-cyan  { background: linear-gradient(135deg, #0e7490 0%, #0891b2 100%); }
-    .c-red   { background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%); }
-    .c-green { background: linear-gradient(135deg, #047857 0%, #059669 100%); }
+    .c-navy   { background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); }
+    .c-cyan   { background: linear-gradient(135deg, #0e7490 0%, #0891b2 100%); }
+    .c-red    { background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%); }
+    .c-green  { background: linear-gradient(135deg, #047857 0%, #059669 100%); }
+    .c-amber  { background: linear-gradient(135deg, #b45309 0%, #d97706 100%); }
+    .c-purple { background: linear-gradient(135deg, #6d28d9 0%, #7c3aed 100%); }
+    .c-indigo { background: linear-gradient(135deg, #3730a3 0%, #4f46e5 100%); }
 
     /* Tags / Badges */
     .tag {
@@ -392,6 +398,9 @@
     .t-rd { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
     .t-gy { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
     .t-gr { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+    .t-am { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .t-pr { background: #f5f3ff; color: #6d28d9; border: 1px solid #ddd6fe; }
+    .t-in { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; }
 
     /* Content Area */
     .card-body {
@@ -1089,6 +1098,54 @@
       </div>
     </div>
 
+    <!-- Card 5: Calendar -->
+    <div class="card card-amber" id="card-calendar" onclick="handleCardClick('calendar', event)">
+      <div class="card-top">
+        <div class="card-ico c-amber"><i class="fas fa-calendar-days"></i></div>
+        <span class="tag t-am" id="tag-calendar">Calendar</span>
+      </div>
+      <div class="card-body">
+        <div class="card-title">ইএন্ডআই কার্যক্রম ক্যালেন্ডার</div>
+        <div class="card-sub">Inspection &amp; event calendar</div>
+      </div>
+      <div class="card-action">
+        <span id="action-text-calendar">ক্যালেন্ডার দেখুন</span>
+        <i class="fas fa-arrow-right" id="action-ico-calendar"></i>
+      </div>
+    </div>
+
+    <!-- Card 6: Inspection Tools -->
+    <div class="card card-purple" id="card-tools" onclick="handleCardClick('tools', event)">
+      <div class="card-top">
+        <div class="card-ico c-purple"><i class="fas fa-toolbox"></i></div>
+        <span class="tag t-pr" id="tag-tools">Tools</span>
+      </div>
+      <div class="card-body">
+        <div class="card-title">ইন্সপেকশন টুলস</div>
+        <div class="card-sub">Field inspection utilities &amp; tools</div>
+      </div>
+      <div class="card-action">
+        <span id="action-text-tools">টুলস খুলুন</span>
+        <i class="fas fa-arrow-right" id="action-ico-tools"></i>
+      </div>
+    </div>
+
+    <!-- Card 7: RD -->
+    <div class="card card-indigo" id="card-rd" onclick="handleCardClick('rd', event)">
+      <div class="card-top">
+        <div class="card-ico c-indigo"><i class="fas fa-folder-open"></i></div>
+        <span class="tag t-in" id="tag-rd">RD</span>
+      </div>
+      <div class="card-body">
+        <div class="card-title">আরডি (RD) সেকশন</div>
+        <div class="card-sub">RD records &amp; documentation</div>
+      </div>
+      <div class="card-action">
+        <span id="action-text-rd">প্রবেশ করুন</span>
+        <i class="fas fa-arrow-right" id="action-ico-rd"></i>
+      </div>
+    </div>
+
   </div>
 </main>
 
@@ -1360,24 +1417,33 @@
     "meeting": "ইএন্ডআই সংশ্লিষ্ট কমিশন সভার সিদ্ধান্তসমূহ",
     "sim": "সিম সংক্রান্ত আবেদনের ডাটাবেজ",
     "penalty": "প্রশাসনিক জরিমানার ডাটাবেজ",
-    "inspection": "ইএন্ডআই পরিদর্শন প্রতিবেদন আর্কাইভ"
+    "inspection": "ইএন্ডআই পরিদর্শন প্রতিবেদন আর্কাইভ",
+    "calendar": "ইএন্ডআই কার্যক্রম ক্যালেন্ডার",
+    "tools": "ইন্সপেকশন টুলস",
+    "rd": "আরডি (RD) সেকশন"
   };
 
   const PROJECT_LABELS = {
     "meeting": "মিটিং",
     "sim": "সিম",
     "penalty": "জরিমানা",
-    "inspection": "পরিদর্শন"
+    "inspection": "পরিদর্শন",
+    "calendar": "ক্যালেন্ডার",
+    "tools": "টুলস",
+    "rd": "আরডি"
   };
 
   const DEFAULT_PROJECT_TAGS = {
     "meeting": { text: "Portal", class: "t-bl" },
     "sim": { text: "App", class: "t-tl" },
     "penalty": { text: "Database", class: "t-rd" },
-    "inspection": { text: "Archive", class: "t-gr" }
+    "inspection": { text: "Archive", class: "t-gr" },
+    "calendar": { text: "Calendar", class: "t-am" },
+    "tools": { text: "Tools", class: "t-pr" },
+    "rd": { text: "RD", class: "t-in" }
   };
 
-  const ALL_PROJECT_KEYS = ["meeting", "sim", "penalty", "inspection"];
+  const ALL_PROJECT_KEYS = ["meeting", "sim", "penalty", "inspection", "calendar", "tools", "rd"];
 
   // Master recovery key for emergency administrative resets
   const MASTER_RECOVERY_KEY = "BTRC-EI-2026";
@@ -1685,7 +1751,7 @@
 
     const cipher = CIPHER_STORE[projectId];
     if (!cipher) {
-      alert("লিঙ্ক পাওয়া যায়নি!");
+      alert(`ℹ️ '${PROJECT_TITLES[projectId] || projectId}' পোর্টালটির লিংক এখনো যুক্ত করা হয়নি।`);
       return;
     }
 
@@ -1989,9 +2055,4 @@
     user.password = newPass;
     saveUsersDB(users);
     closeModal("recoveryModal");
-    alert(`ইউজার '@${targetUser}' এর পাসওয়ার্ড সফলভাবে রিসেট করা হয়েছে!\nনতুন পাসওয়ার্ড দিয়ে লগইন করুন।`);
-  }
-</script>
-
-</body>
-</html>
+    alert(`ইউজার '@${targetUser}' এর পাসওয়ার্ড সফলভাবে রিসেট করা হয়েছে!\nনতুন পা�
