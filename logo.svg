@@ -1,0 +1,18 @@
+<svg viewBox="0 0 48 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="shieldBorder" x1="5" y1="3" x2="43" y2="49.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#e2e8f0"/>
+      <stop offset="75%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="shieldFill" x1="5" y1="3" x2="43" y2="49.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0d8262"/>
+      <stop offset="55%" stop-color="#00503b"/>
+      <stop offset="100%" stop-color="#002b1f"/>
+    </linearGradient>
+  </defs>
+  <path d="M24 3L43 10.5V24.5C43 36.8 34.8 45.8 24 49.5C13.2 45.8 5 36.8 5 24.5V10.5L24 3Z" stroke="url(#shieldBorder)" stroke-width="3.2" stroke-linejoin="round" fill="url(#shieldFill)"/>
+  <path d="M24 6.2L39.8 12.5V24.3C39.8 34.9 32.8 42.6 24 46C15.2 42.6 8.2 34.9 8.2 24.3V12.5L24 6.2Z" stroke="rgba(255, 255, 255, 0.28)" stroke-width="1" stroke-linejoin="round" fill="none"/>
+  <text x="24" y="26.5" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-family="'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif" font-weight="800" font-size="15.5" letter-spacing="-0.4">E&amp;I</text>
+</svg>
