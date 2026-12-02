@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>R&amp;D — Learning, Blogs &amp; Video Hub | BTRC E&amp;I</title>
+  <meta name="theme-color" content="#00503b" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --primary: #006a4e;
+      --indigo: #4f46e5;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      background-image:
+        radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.05) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(0, 106, 78, 0.05) 0px, transparent 50%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      background: linear-gradient(135deg, rgba(0, 70, 50, 0.92) 0%, rgba(0, 35, 25, 0.96) 100%),
+                  url('banner%201.jpg') center center / cover no-repeat;
+      color: #fff;
+      padding: 0.55rem clamp(1rem, 3vw, 2rem);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 18px rgba(0, 30, 20, 0.3);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .header-container {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-icon-box {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+    }
+
+    .brand-icon-box img { width: 100%; height: 100%; display: block; }
+
+    .header-brand h1 {
+      font-size: clamp(0.95rem, 1.6vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .header-brand span {
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.88);
+      display: block;
+    }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-home:hover { background: rgba(255, 255, 255, 0.28); }
+
+    main {
+      flex: 1;
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.25rem clamp(1rem, 3vw, 1.75rem);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* Toolbar */
+    .rd-toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .filter-tabs {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .filter-tab {
+      border: none;
+      background: transparent;
+      padding: 6px 13px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-tab.active {
+      background: #fff;
+      color: var(--indigo);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      padding: 7px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 0.83rem;
+      width: 210px;
+      font-family: inherit;
+    }
+
+    .btn-add {
+      background: linear-gradient(135deg, #3730a3 0%, #4f46e5 100%);
+      color: #fff;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 9px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
+    }
+
+    .btn-add:hover { opacity: 0.94; transform: translateY(-1px); }
+
+    .btn-sec {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      padding: 7px 11px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-sec:hover { background: #e2e8f0; }
+
+    /* Cards Grid */
+    .rd-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.15rem;
+    }
+
+    .rd-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 8px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .rd-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 24px -6px rgba(15, 23, 42, 0.12);
+    }
+
+    /* YouTube Thumbnail Box */
+    .yt-thumb-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0f172a;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .yt-thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s;
+    }
+
+    .rd-card:hover .yt-thumb-box img { transform: scale(1.04); }
+
+    .yt-play-btn {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.28);
+      transition: background 0.2s;
+    }
+
+    .yt-play-btn:hover { background: rgba(15, 23, 42, 0.45); }
+
+    .yt-play-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #dc2626;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.45);
+      padding-left: 3px;
+    }
+
+    .blog-banner {
+      height: 110px;
+      background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #006a4e 100%);
+      padding: 1rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .blog-banner i { font-size: 2rem; opacity: 0.85; }
+
+    .rd-body {
+      padding: 1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      flex: 1;
+    }
+
+    .rd-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .rd-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .tag-video { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .tag-blog  { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; }
+
+    .rd-topic {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .rd-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.38;
+      color: #0f172a;
+      cursor: pointer;
+    }
+
+    .rd-title:hover { color: var(--indigo); }
+
+    .rd-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .rd-foot {
+      margin-top: auto;
+      padding-top: 0.7rem;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .rd-actions { display: flex; gap: 6px; }
+    .icon-btn {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      color: #475569;
+    }
+    .icon-btn:hover { background: #e2e8f0; color: #0f172a; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 540px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+    }
+
+    .modal-card.wide { max-width: 860px; }
+
+    .modal-head {
+      padding: 0.95rem 1.25rem;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-head h3 { font-size: 1rem; font-weight: 700; }
+
+    .btn-close {
+      background: transparent;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .modal-body {
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      max-height: 75vh;
+      overflow-y: auto;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 4px; }
+    .form-group label { font-size: 0.8rem; font-weight: 700; color: #334155; }
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 8px 10px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+    .modal-foot {
+      padding: 0.85rem 1.25rem;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .btn-save {
+      background: var(--indigo);
+      color: #fff;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-delete {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .player-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .player-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    @media (max-width: 980px) {
+      .rd-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 620px) {
+      .rd-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-container">
+      <a href="index.html" class="header-brand">
+        <div class="brand-icon-box"><img src="logo.svg" alt="E&amp;I Logo" /></div>
+        <div>
+          <h1>R&amp;D — শিক্ষা, ব্লগ ও ভিডিও লাইব্রেরি</h1>
+          <span>Research &amp; Development • BTRC E&amp;I Directorate</span>
+        </div>
+      </a>
+      <a href="index.html" class="btn-home"><i class="fas fa-arrow-left"></i> হোমে ফিরুন</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="rd-toolbar">
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-type="all" onclick="setTypeFilter('all')"><i class="fas fa-layer-group"></i> সব (<span id="cntAll">0</span>)</button>
+        <button class="filter-tab" data-type="video" onclick="setTypeFilter('video')"><i class="fab fa-youtube" style="color:#dc2626;"></i> ইউটিউব ভিডিও (<span id="cntVideo">0</span>)</button>
+        <button class="filter-tab" data-type="blog" onclick="setTypeFilter('blog')"><i class="fas fa-book-open" style="color:#4f46e5;"></i> ব্লগ ও নোট (<span id="cntBlog">0</span>)</button>
+      </div>
+
+      <div class="toolbar-actions">
+        <input type="text" class="search-box" id="searchBox" placeholder="টপিক বা শিরোনাম খুঁজুন..." oninput="renderCards()" />
+        <button class="btn-add" onclick="openFormModal()"><i class="fas fa-plus"></i> নতুন কন্টেন্ট যোগ করুন</button>
+        <button class="btn-sec" onclick="exportRd()" title="ব্যাকআপ ডাউনলোড"><i class="fas fa-download"></i></button>
+        <button class="btn-sec" onclick="document.getElementById('importFile').click()" title="রিস্টোর"><i class="fas fa-upload"></i></button>
+        <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importRd(event)" />
+      </div>
+    </div>
+
+    <div class="rd-grid" id="rdGrid"></div>
+  </main>
+
+  <footer>
+    <i class="fas fa-shield-halved" style="color:#006a4e"></i> Enforcement &amp; Inspection Directorate &bull; BTRC &bull; &copy; ২০২৬
+  </footer>
+
+  <!-- Add/Edit Content Modal -->
+  <div class="modal-backdrop" id="formModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="formModalTitle">নতুন R&amp;D কন্টেন্ট যোগ করুন</h3>
+        <button class="btn-close" onclick="closeModal('formModal')"><i class="fas fa-times"></i></button>
+      </div>
+      <form onsubmit="saveItem(event)">
+        <div class="modal-body">
+          <input type="hidden" id="itemId" />
+          <div class="form-row">
+            <div class="form-group">
+              <label>কন্টেন্টের ধরন *</label>
+              <select id="itemType" onchange="toggleUrlField()">
+                <option value="video">ইউটিউব ভিডিও (YouTube)</option>
+                <option value="blog">ব্লগ / পড়াশোনার নোট</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>বিষয় / টপিক</label>
+              <input type="text" id="itemTopic" placeholder="যেমন: BGP, Network, Policy, AI" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>শিরোনাম *</label>
+            <input type="text" id="itemTitle" required placeholder="যেমন: BGP Routing ও Looking Glass ব্যবহারের নিয়ম" />
+          </div>
+          <div class="form-group" id="urlGroup">
+            <label id="urlLabel">ইউটিউব ভিডিও লিংক *</label>
+            <input type="url" id="itemUrl" placeholder="https://www.youtube.com/watch?v=..." />
+          </div>
+          <div class="form-group">
+            <label>বিস্তারিত নোট / সারাংশ *</label>
+            <textarea id="itemBody" rows="4" required placeholder="আমরা এখান থেকে কি শিখলাম বা মূল পয়েন্টগুলো লিখুন..."></textarea>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn-delete" id="btnDeleteItem" onclick="deleteCurrentItem()" style="display:none;">
+            <i class="fas fa-trash"></i> মুছে ফেলুন
+          </button>
+          <div style="margin-left:auto; display:flex; gap:8px;">
+            <button type="button" class="btn-sec" onclick="closeModal('formModal')">বাতিল</button>
+            <button type="submit" class="btn-save"><i class="fas fa-check"></i> সেভ করুন</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Video Player & Blog Reader Modal -->
+  <div class="modal-backdrop" id="viewModal">
+    <div class="modal-card wide">
+      <div class="modal-head">
+        <h3 id="viewTitle">কন্টেন্ট</h3>
+        <button class="btn-close" onclick="closeViewer()"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body" id="viewBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "btrc_ei_rd_items_v1";
+    let typeFilter = "all";
+
+    function extractYoutubeId(url) {
+      if (!url) return null;
+      const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+
+    function loadItems() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        try { return JSON.parse(raw); } catch (e) {}
+      }
+      const seed = [
+        {
+          id: "rd1",
+          type: "video",
+          topic: "BGP & Routing",
+          title: "BGP Fundamentals & Looking Glass Analysis",
+          url: "https://www.youtube.com/watch?v=xB7a3n0fW6Y",
+          body: "ইন্টারনেট রাউটিং, ASN এবং Looking Glass দিয়ে কিভাবে ISP রাউট যাচাই করা হয় তার প্রাথমিক ধারণা। (আপনি এডিট করে নিজের ইউটিউব লিংক বসাতে পারবেন।)",
+          date: "২০২৬-১২-০২"
+        },
+        {
+          id: "rd2",
+          type: "blog",
+          topic: "Field Inspection",
+          title: "ISP ও IIG পরিদর্শনের মূল চেকলিস্ট ও নোট",
+          url: "",
+          body: "১. অনুমোদিত ব্যান্ডউইথ ও আপস্ট্রিম ভেরিফিকেশন।\n২. BGP ও RIPEstat / APNIC Whois তথ্য মিলিয়ে দেখা।\n৩. লগ সংরক্ষণ ও কমপ্লায়েন্স যাচাই।",
+          date: "২০২৬-১২-০২"
+        }
+      ];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+      return seed;
+    }
+
+    function saveItems(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function setTypeFilter(t) {
+      typeFilter = t;
+      document.querySelectorAll(".filter-tab").forEach(b => b.classList.toggle("active", b.dataset.type === t));
+      renderCards();
+    }
+
+    function renderCards() {
+      const all = loadItems();
+      document.getElementById("cntAll").textContent = all.length;
+      document.getElementById("cntVideo").textContent = all.filter(x => x.type === "video").length;
+      document.getElementById("cntBlog").textContent = all.filter(x => x.type === "blog").length;
+
+      const q = document.getElementById("searchBox").value.trim().toLowerCase();
+      const list = all.filter(item => {
+        if (typeFilter !== "all" && item.type !== typeFilter) return false;
+        if (!q) return true;
+        return (item.title + " " + (item.topic || "") + " " + (item.body || "")).toLowerCase().includes(q);
+      });
+
+      const grid = document.getElementById("rdGrid");
+      if (!list.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:3rem; color:#64748b;">কোনো কন্টেন্ট পাওয়া যায়নি। <strong>"নতুন কন্টেন্ট যোগ করুন"</strong> বাটনে ক্লিক করে ভিডিও বা ব্লগ যোগ করুন।</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(item => {
+        const ytId = item.type === "video" ? extractYoutubeId(item.url) : null;
+        const mediaHtml = item.type === "video"
+          ? `<div class="yt-thumb-box" onclick="openViewer('${item.id}')">
+               <img src="${ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : "banner%201.jpg"}" alt="${escapeHtml(item.title)}" />
+               <div class="yt-play-btn"><div class="yt-play-circle"><i class="fas fa-play"></i></div></div>
+             </div>`
+          : `<div class="blog-banner" onclick="openViewer('${item.id}')">
+               <span style="font-size:0.78rem; font-weight:700; background:rgba(255,255,255,0.2); padding:4px 10px; border-radius:999px;">${escapeHtml(item.topic || "Learning Note")}</span>
+               <i class="fas fa-book-open"></i>
+             </div>`;
+
+        return `
+          <article class="rd-card">
+            ${mediaHtml}
+            <div class="rd-body">
+              <div class="rd-meta-row">
+                <span class="rd-tag ${item.type === "video" ? "tag-video" : "tag-blog"}">${item.type === "video" ? "YouTube Video" : "Blog / Note"}</span>
+                <span class="rd-topic">${escapeHtml(item.topic || "")}</span>
+              </div>
+              <div class="rd-title" onclick="openViewer('${item.id}')">${escapeHtml(item.title)}</div>
+              <div class="rd-desc">${escapeHtml(item.body)}</div>
+              <div class="rd-foot">
+                <span><i class="far fa-calendar"></i> ${escapeHtml(item.date || "")}</span>
+                <div class="rd-actions">
+                  <button class="icon-btn" onclick="openViewer('${item.id}')" title="দেখুন / প্লে করুন"><i class="fas fa-eye"></i></button>
+                  <button class="icon-btn" onclick="openEditForm('${item.id}')" title="সম্পাদনা"><i class="fas fa-pen"></i></button>
+                </div>
+              </div>
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    function toggleUrlField() {
+      const t = document.getElementById("itemType").value;
+      document.getElementById("urlLabel").textContent = t === "video" ? "ইউটিউব ভিডিও লিংক *" : "রেফারেন্স লিংক (ঐচ্ছিক)";
+      document.getElementById("itemUrl").required = (t === "video");
+    }
+
+    function openFormModal() {
+      document.getElementById("formModalTitle").textContent = "নতুন R&D কন্টেন্ট যোগ করুন";
+      document.getElementById("itemId").value = "";
+      document.getElementById("itemType").value = "video";
+      document.getElementById("itemTopic").value = "";
+      document.getElementById("itemTitle").value = "";
+      document.getElementById("itemUrl").value = "";
+      document.getElementById("itemBody").value = "";
+      document.getElementById("btnDeleteItem").style.display = "none";
+      toggleUrlField();
+      document.getElementById("formModal").classList.add("open");
+    }
+
+    function openEditForm(id) {
+      const item = loadItems().find(x => x.id === id);
+      if (!item) return;
+      document.getElementById("formModalTitle").textContent = "কন্টেন্ট সম্পাদনা";
+      document.getElementById("itemId").value = item.id;
+      document.getElementById("itemType").value = item.type;
+      document.getElementById("itemTopic").value = item.topic || "";
+      document.getElementById("itemTitle").value = item.title;
+      document.getElementById("itemUrl").value = item.url || "";
+      document.getElementById("itemBody").value = item.body || "";
+      document.getElementById("btnDeleteItem").style.display = "inline-flex";
+      toggleUrlField();
+      document.getElementById("formModal").classList.add("open");
+    }
+
+    function saveItem(e) {
+      e.preventDefault();
+      const id = document.getElementById("itemId").value;
+      const type = document.getElementById("itemType").value;
+      const url = document.getElementById("itemUrl").value.trim();
+      if (type === "video" && !extractYoutubeId(url)) {
+        alert("অনুগ্রহ করে একটি সঠিক YouTube ভিডিও লিংক দিন (যেমন: https://www.youtube.com/watch?v=...)।");
+        return;
+      }
+      const d = new Date();
+      const dateStr = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+      const item = {
+        id: id || "rd_" + Date.now(),
+        type,
+        topic: document.getElementById("itemTopic").value.trim() || "General",
+        title: document.getElementById("itemTitle").value.trim(),
+        url,
+        body: document.getElementById("itemBody").value.trim(),
+        date: dateStr
+      };
+      let list = loadItems();
+      if (id) list = list.map(x => x.id === id ? item : x);
+      else list.unshift(item);
+      saveItems(list);
+      closeModal("formModal");
+      renderCards();
+    }
+
+    function deleteCurrentItem() {
+      const id = document.getElementById("itemId").value;
+      if (!id || !confirm("এই কন্টেন্টটি মুছে ফেলতে চান?")) return;
+      saveItems(loadItems().filter(x => x.id !== id));
+      closeModal("formModal");
+      renderCards();
+    }
+
+    function openViewer(id) {
+      const item = loadItems().find(x => x.id === id);
+      if (!item) return;
+      document.getElementById("viewTitle").textContent = item.title;
+      const ytId = item.type === "video" ? extractYoutubeId(item.url) : null;
+      let html = "";
+      if (ytId) {
+        html += `<div class="player-wrap"><iframe src="https://www.youtube.com/embed/${ytId}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;
+      } else if (item.url) {
+        html += `<div><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" style="color:#4f46e5;font-weight:700;"><i class="fas fa-external-link-alt"></i> রেফারেন্স লিংক খুলুন</a></div>`;
+      }
+      html += `<div style="font-size:0.92rem; line-height:1.7; color:#1e293b; white-space:pre-line;">${escapeHtml(item.body)}</div>`;
+      document.getElementById("viewBody").innerHTML = html;
+      document.getElementById("viewModal").classList.add("open");
+    }
+
+    function closeViewer() {
+      document.getElementById("viewBody").innerHTML = "";
+      closeModal("viewModal");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function exportRd() {
+      const blob = new Blob([JSON.stringify(loadItems(), null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "ei-rd-library-backup.json";
+      a.click();
+    }
+
+    function importRd(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (Array.isArray(data)) {
+            saveItems(data);
+            renderCards();
+            alert("ব্যাকআপ সফলভাবে রিস্টোর হয়েছে!");
+          }
+        } catch (err) {
+          alert("সঠিক JSON ফাইল নির্বাচন করুন।");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+
+    renderCards();
+  </script>
+</body>
+</html>
