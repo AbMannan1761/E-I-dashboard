@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ইন্সপেকশন ক্যালেন্ডার – BTRC E&amp;I Portal</title>
+  <meta name="theme-color" content="#00503b" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --primary: #006a4e;
+      --primary-dark: #00503b;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, rgba(0, 70, 50, 0.92) 0%, rgba(0, 35, 25, 0.96) 100%),
+                  url('banner%201.jpg') center center / cover no-repeat;
+      color: #fff;
+      padding: 0.55rem clamp(1rem, 3vw, 2rem);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 18px rgba(0, 30, 20, 0.3);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .header-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-icon-box {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+    }
+
+    .brand-icon-box img { width: 100%; height: 100%; display: block; }
+
+    .header-brand h1 {
+      font-size: clamp(0.95rem, 1.6vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .header-brand span {
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.88);
+      display: block;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-home:hover { background: rgba(255, 255, 255, 0.28); }
+
+    /* Workspace Layout */
+    .cal-shell {
+      flex: 1;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1rem;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    /* Sidebar */
+    .cal-sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      position: sticky;
+      top: 74px;
+    }
+
+    .btn-create {
+      width: 100%;
+      background: linear-gradient(135deg, #006a4e 0%, #0d8262 100%);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 0.75rem 1rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 14px -3px rgba(0, 106, 78, 0.4);
+      transition: transform 0.18s, box-shadow 0.18s;
+      font-family: inherit;
+    }
+
+    .btn-create:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 18px -3px rgba(0, 106, 78, 0.45);
+    }
+
+    /* Mini Calendar */
+    .mini-cal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .mini-nav button {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .mini-nav button:hover { background: #f1f5f9; color: var(--text); }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+      text-align: center;
+      font-size: 0.74rem;
+    }
+
+    .mini-dow {
+      font-weight: 700;
+      color: var(--muted);
+      padding: 4px 0;
+    }
+
+    .mini-day {
+      padding: 5px 0;
+      border-radius: 50%;
+      cursor: pointer;
+      position: relative;
+      font-weight: 500;
+    }
+
+    .mini-day:hover { background: #e2e8f0; }
+    .mini-day.other { color: #cbd5e1; }
+    .mini-day.today { background: #006a4e; color: #fff; font-weight: 700; }
+    .mini-day.selected:not(.today) { background: #dbeafe; color: #1d4ed8; font-weight: 700; }
+    .mini-day.has-ev::after {
+      content: '';
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #d97706;
+      position: absolute;
+      bottom: 1px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* Category Filters */
+    .filter-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.45rem;
+    }
+
+    .filter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .filter-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 7px;
+      transition: background 0.15s;
+    }
+
+    .filter-item:hover { background: #f8fafc; }
+    .filter-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+
+    /* Stats Summary */
+    .stats-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+
+    .stat-num { font-size: 1.05rem; font-weight: 800; color: var(--primary); }
+    .stat-lbl { font-size: 0.68rem; color: var(--muted); font-weight: 600; }
+
+    .backup-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-sub {
+      flex: 1;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .btn-sub:hover { background: #e2e8f0; }
+
+    /* Main Calendar Card */
+    .cal-main {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      min-height: 76vh;
+    }
+
+    .cal-toolbar {
+      padding: 0.85rem 1.15rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: #ffffff;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-today {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-today:hover { background: #f8fafc; }
+
+    .nav-arrows { display: flex; gap: 4px; }
+    .nav-arrows button {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      color: #334155;
+    }
+    .nav-arrows button:hover { background: #f1f5f9; }
+
+    .cal-period-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-left: 0.35rem;
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      padding: 6px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      width: 190px;
+      font-family: inherit;
+    }
+
+    .view-tabs {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+    }
+
+    .view-tab {
+      border: none;
+      background: transparent;
+      padding: 5px 11px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      border-radius: 7px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .view-tab.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Calendar Body */
+    .cal-body {
+      flex: 1;
+      overflow: auto;
+      position: relative;
+    }
+
+    /* Month View */
+    .month-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      height: 100%;
+      min-height: 580px;
+    }
+
+    .month-dow {
+      padding: 8px;
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      background: #f8fafc;
+    }
+
+    .month-cell {
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      padding: 6px;
+      min-height: 102px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+
+    .month-cell:hover { background: #f8fafc; }
+    .month-cell.other { background: #fcfcfd; color: #94a3b8; }
+
+    .cell-date {
+      font-size: 0.78rem;
+      font-weight: 700;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+
+    .cell-date.today {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .ev-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 6px;
+      border-radius: 5px;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+    }
+
+    .ev-pill.done { opacity: 0.85; text-decoration: line-through; }
+
+    /* Week & Day Time-Grid View (Google Calendar Style) */
+    .time-grid-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 720px;
+    }
+
+    .tg-header {
+      display: grid;
+      border-bottom: 1px solid var(--border);
+      background: #f8fafc;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .tg-header-cell {
+      padding: 8px 6px;
+      text-align: center;
+      border-left: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .tg-header-cell.today { color: var(--primary); background: #f0fdf4; }
+
+    .tg-body {
+      display: grid;
+      position: relative;
+    }
+
+    .tg-times {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tg-time-lbl {
+      height: 54px;
+      padding: 2px 8px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-align: right;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .tg-col {
+      position: relative;
+      border-left: 1px solid var(--border);
+    }
+
+    .tg-slot {
+      height: 54px;
+      border-bottom: 1px solid #f1f5f9;
+      cursor: pointer;
+    }
+
+    .tg-slot:hover { background: rgba(0, 106, 78, 0.04); }
+
+    .tg-event {
+      position: absolute;
+      left: 4px;
+      right: 4px;
+      border-radius: 8px;
+      padding: 4px 7px;
+      color: #fff;
+      font-size: 0.74rem;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+      border-left: 3px solid rgba(255, 255, 255, 0.65);
+      z-index: 5;
+    }
+
+    .tg-event-title { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tg-event-time { font-size: 0.67rem; opacity: 0.92; }
+
+    /* Agenda / Work Flow View */
+    .flow-wrap {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .flow-day-group {
+      border-left: 3px solid #006a4e;
+      padding-left: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .flow-day-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #00503b;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .flow-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .flow-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.07);
+    }
+
+    .flow-left {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .flow-time-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .flow-title { font-weight: 700; font-size: 0.94rem; }
+    .flow-meta { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+    .status-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .st-done { background: #dcfce7; color: #166534; }
+    .st-progress { background: #fef3c7; color: #92400e; }
+    .st-planned { background: #e0e7ff; color: #3730a3; }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.22);
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 1rem 1.25rem;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-head h3 { font-size: 1rem; font-weight: 700; }
+
+    .btn-close {
+      background: transparent;
+      border: none;
+      font-size: 1.15rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .modal-body {
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 4px; }
+    .form-group label { font-size: 0.8rem; font-weight: 700; color: #334155; }
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 8px 10px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+    .modal-foot {
+      padding: 0.85rem 1.25rem;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .btn-save {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-delete {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    @media (max-width: 960px) {
+      .cal-shell { grid-template-columns: 1fr; }
+      .cal-sidebar { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-container">
+      <a href="index.html" class="header-brand">
+        <div class="brand-icon-box"><img src="logo.svg" alt="E&amp;I Logo" /></div>
+        <div>
+          <h1>ইন্সপেকশন ক্যালেন্ডার ও অফিস কাজের ফ্লো</h1>
+          <span>Enforcement &amp; Inspection Directorate • BTRC</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a href="index.html" class="btn-home"><i class="fas fa-arrow-left"></i> হোমে ফিরুন</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="cal-shell">
+    <!-- Left Sidebar -->
+    <aside class="cal-sidebar">
+      <button class="btn-create" onclick="openEventModal()">
+        <i class="fas fa-plus"></i> নতুন কাজ যোগ করুন
+      </button>
+
+      <div>
+        <div class="mini-cal-head">
+          <span id="miniMonthLabel"></span>
+          <div class="mini-nav">
+            <button onclick="shiftMiniMonth(-1)"><i class="fas fa-chevron-left"></i></button>
+            <button onclick="shiftMiniMonth(1)"><i class="fas fa-chevron-right"></i></button>
+          </div>
+        </div>
+        <div class="mini-grid" id="miniCalGrid"></div>
+      </div>
+
+      <div>
+        <div class="filter-title">কাজের ক্যাটাগরি</div>
+        <div class="filter-list" id="categoryFilters"></div>
+      </div>
+
+      <div class="stats-box">
+        <div><div class="stat-num" id="statTotal">0</div><div class="stat-lbl">মোট কাজ</div></div>
+        <div><div class="stat-num" id="statDone" style="color:#15803d;">0</div><div class="stat-lbl">সম্পন্ন</div></div>
+        <div><div class="stat-num" id="statPlanned" style="color:#d97706;">0</div><div class="stat-lbl">চলমান/পরিকল্পিত</div></div>
+      </div>
+
+      <div class="backup-row">
+        <button class="btn-sub" onclick="exportBackup()"><i class="fas fa-download"></i> ব্যাকআপ</button>
+        <button class="btn-sub" onclick="document.getElementById('importFile').click()"><i class="fas fa-upload"></i> রিস্টোর</button>
+        <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importBackup(event)" />
+      </div>
+    </aside>
+
+    <!-- Main Calendar Panel -->
+    <section class="cal-main">
+      <div class="cal-toolbar">
+        <div class="toolbar-left">
+          <button class="btn-today" onclick="goToday()">আজ</button>
+          <div class="nav-arrows">
+            <button onclick="navigatePeriod(-1)" title="আগের"><i class="fas fa-chevron-left"></i></button>
+            <button onclick="navigatePeriod(1)" title="পরের"><i class="fas fa-chevron-right"></i></button>
+          </div>
+          <div class="cal-period-title" id="periodTitle"></div>
+        </div>
+
+        <div class="toolbar-right">
+          <input type="text" class="search-input" id="searchBox" placeholder="কাজ খুঁজুন..." oninput="renderAll()" />
+          <div class="view-tabs">
+            <button class="view-tab" data-view="day" onclick="setView('day')">দিন</button>
+            <button class="view-tab active" data-view="week" onclick="setView('week')">সপ্তাহ</button>
+            <button class="view-tab" data-view="month" onclick="setView('month')">মাস</button>
+            <button class="view-tab" data-view="flow" onclick="setView('flow')">কাজের ফ্লো</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cal-body" id="calBody"></div>
+    </section>
+  </div>
+
+  <!-- Add/Edit Work Modal -->
+  <div class="modal-backdrop" id="eventModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">নতুন অফিস কাজ যোগ করুন</h3>
+        <button class="btn-close" onclick="closeEventModal()"><i class="fas fa-times"></i></button>
+      </div>
+      <form onsubmit="saveEvent(event)">
+        <div class="modal-body">
+          <input type="hidden" id="evId" />
+          <div class="form-group">
+            <label>কাজের শিরোনাম *</label>
+            <input type="text" id="evTitle" required placeholder="যেমন: ISP মাঠ পরিদর্শন / নোট উপস্থাপন" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>তারিখ *</label>
+              <input type="date" id="evDate" required />
+            </div>
+            <div class="form-group">
+              <label>অবস্থা (Status)</label>
+              <select id="evStatus">
+                <option value="done">সম্পন্ন (Completed)</option>
+                <option value="progress">চলমান (In Progress)</option>
+                <option value="planned">পরিকল্পিত (Planned)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>শুরুর সময় *</label>
+              <input type="time" id="evStart" required />
+            </div>
+            <div class="form-group">
+              <label>শেষের সময় *</label>
+              <input type="time" id="evEnd" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>ক্যাটাগরি</label>
+              <select id="evCat">
+                <option value="inspection">মাঠ পরিদর্শন</option>
+                <option value="meeting">কমিশন সভা / রিপোর্ট</option>
+                <option value="enforcement">এনফোর্সমেন্ট / জরিমানা</option>
+                <option value="office">অন্যান্য অফিস কাজ</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>স্থান / দায়িত্বপ্রাপ্ত</label>
+              <input type="text" id="evLocation" placeholder="যেমন: ঢাকা / টিম-১" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>বিস্তারিত / নোট</label>
+            <textarea id="evNote" rows="2" placeholder="কি কি কাজ হয়েছে বা করণীয় লিখুন..."></textarea>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn-delete" id="btnDeleteEv" onclick="deleteCurrentEvent()" style="display:none;">
+            <i class="fas fa-trash"></i> মুছে ফেলুন
+          </button>
+          <div style="margin-left:auto; display:flex; gap:8px;">
+            <button type="button" class="btn-today" onclick="closeEventModal()">বাতিল</button>
+            <button type="submit" class="btn-save"><i class="fas fa-check"></i> সেভ করুন</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "btrc_ei_calendar_events_v1";
+    const CATEGORIES = {
+      inspection: { label: "মাঠ পরিদর্শন", color: "#006a4e" },
+      meeting:    { label: "কমিশন সভা / রিপোর্ট", color: "#2563eb" },
+      enforcement:{ label: "এনফোর্সমেন্ট / জরিমানা", color: "#dc2626" },
+      office:     { label: "অন্যান্য অফিস কাজ", color: "#7c3aed" }
+    };
+    const MONTHS_BN = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+    const DAYS_BN = ["রবি","সোম","মঙ্গল","বুধ","বৃহঃ","শুক্র","শনি"];
+
+    let currentView = "week";
+    let activeDate = new Date();
+    let miniDate = new Date();
+    let activeFilters = { inspection: true, meeting: true, enforcement: true, office: true };
+
+    function fmtDate(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function loadEvents() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        try { return JSON.parse(raw); } catch (e) {}
+      }
+      const todayStr = fmtDate(new Date());
+      const seed = [
+        { id: "seed1", title: "সকালের ফাইল ও ই-নথি পর্যালোচনা", date: todayStr, start: "09:30", end: "10:30", cat: "office", status: "done", location: "E&I ডেস্ক", note: "দৈনন্দিন আগত নথি নিষ্পত্তি" },
+        { id: "seed2", title: "ISP/অপারেটর পরিদর্শন ফলো-আপ", date: todayStr, start: "11:00", end: "13:00", cat: "inspection", status: "progress", location: "ঢাকা জোন", note: "ফিল্ড টিমের রিপোর্ট যাচাই" },
+        { id: "seed3", title: "কমিশন সভার সিদ্ধান্ত ও সারসংক্ষেপ প্রস্তুত", date: todayStr, start: "14:30", end: "16:00", cat: "meeting", status: "planned", location: "কনফারেন্স রুম", note: "সাপ্তাহিক অগ্রগতি উপস্থাপন" }
+      ];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+      return seed;
+    }
+
+    function saveEvents(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function getFilteredEvents() {
+      const q = document.getElementById("searchBox").value.trim().toLowerCase();
+      return loadEvents().filter(ev => {
+        if (!activeFilters[ev.cat]) return false;
+        if (!q) return true;
+        return (ev.title + " " + (ev.location || "") + " " + (ev.note || "")).toLowerCase().includes(q);
+      }).sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start));
+    }
+
+    function renderFilters() {
+      const el = document.getElementById("categoryFilters");
+      el.innerHTML = Object.entries(CATEGORIES).map(([k, v]) => `
+        <label class="filter-item">
+          <input type="checkbox" ${activeFilters[k] ? "checked" : ""} onchange="activeFilters['${k}']=this.checked; renderAll();" />
+          <span class="filter-dot" style="background:${v.color};"></span>
+          <span>${v.label}</span>
+        </label>
+      `).join("");
+    }
+
+    function renderStats() {
+      const all = loadEvents();
+      const done = all.filter(e => e.status === "done").length;
+      document.getElementById("statTotal").textContent = all.length;
+      document.getElementById("statDone").textContent = done;
+      document.getElementById("statPlanned").textContent = all.length - done;
+    }
+
+    function renderMiniCal() {
+      const y = miniDate.getFullYear(), m = miniDate.getMonth();
+      document.getElementById("miniMonthLabel").textContent = `${MONTHS_BN[m]} ${y}`;
+      const first = new Date(y, m, 1);
+      const startDay = first.getDay();
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+      const prevDays = new Date(y, m, 0).getDate();
+      const todayStr = fmtDate(new Date());
+      const selStr = fmtDate(activeDate);
+      const evDates = new Set(loadEvents().map(e => e.date));
+
+      let html = DAYS_BN.map(d => `<div class="mini-dow">${d[0]}</div>`).join("");
+      for (let i = startDay - 1; i >= 0; i--) {
+        html += `<div class="mini-day other">${prevDays - i}</div>`;
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const ds = fmtDate(new Date(y, m, d));
+        const cls = ["mini-day"];
+        if (ds === todayStr) cls.push("today");
+        if (ds === selStr) cls.push("selected");
+        if (evDates.has(ds)) cls.push("has-ev");
+        html += `<div class="${cls.join(" ")}" onclick="jumpToDate('${ds}')">${d}</div>`;
+      }
+      document.getElementById("miniCalGrid").innerHTML = html;
+    }
+
+    function shiftMiniMonth(delta) {
+      miniDate.setMonth(miniDate.getMonth() + delta);
+      renderMiniCal();
+    }
+
+    function jumpToDate(ds) {
+      const [y, m, d] = ds.split("-").map(Number);
+      activeDate = new Date(y, m - 1, d);
+      renderAll();
+    }
+
+    function setView(v) {
+      currentView = v;
+      document.querySelectorAll(".view-tab").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+      renderAll();
+    }
+
+    function goToday() {
+      activeDate = new Date();
+      miniDate = new Date();
+      renderAll();
+    }
+
+    function navigatePeriod(dir) {
+      if (currentView === "day") activeDate.setDate(activeDate.getDate() + dir);
+      else if (currentView === "week") activeDate.setDate(activeDate.getDate() + dir * 7);
+      else activeDate.setMonth(activeDate.getMonth() + dir);
+      miniDate = new Date(activeDate);
+      renderAll();
+    }
+
+    function toMinutes(t) {
+      const [h, m] = t.split(":").map(Number);
+      return h * 60 + m;
+    }
+
+    function renderTimeGrid(daysList) {
+      const events = getFilteredEvents();
+      const todayStr = fmtDate(new Date());
+      const startHour = 8, endHour = 20, rowH = 54;
+      const colsStyle = `68px repeat(${daysList.length}, 1fr)`;
+
+      let headerHtml = `<div class="tg-header" style="grid-template-columns:${colsStyle};"><div></div>`;
+      daysList.forEach(d => {
+        const ds = fmtDate(d);
+        headerHtml += `<div class="tg-header-cell ${ds === todayStr ? "today" : ""}">${DAYS_BN[d.getDay()]} ${d.getDate()} ${MONTHS_BN[d.getMonth()].slice(0, 3)}</div>`;
+      });
+      headerHtml += `</div>`;
+
+      let timesHtml = `<div class="tg-times">`;
+      for (let h = startHour; h < endHour; h++) {
+        const lbl = h <= 12 ? `${h}:00 ${h < 12 ? "AM" : "PM"}` : `${h - 12}:00 PM`;
+        timesHtml += `<div class="tg-time-lbl">${lbl}</div>`;
+      }
+      timesHtml += `</div>`;
+
+      let colsHtml = "";
+      daysList.forEach(d => {
+        const ds = fmtDate(d);
+        const dayEvs = events.filter(e => e.date === ds);
+        let slots = "";
+        for (let h = startHour; h < endHour; h++) {
+          const hh = String(h).padStart(2, "0") + ":00";
+          slots += `<div class="tg-slot" onclick="openEventModal('${ds}','${hh}')"></div>`;
+        }
+        let evBlocks = "";
+        dayEvs.forEach(ev => {
+          const sMin = Math.max(startHour * 60, toMinutes(ev.start));
+          const eMin = Math.min(endHour * 60, Math.max(sMin + 30, toMinutes(ev.end)));
+          const top = ((sMin - startHour * 60) / 60) * rowH;
+          const height = ((eMin - sMin) / 60) * rowH;
+          const color = (CATEGORIES[ev.cat] || CATEGORIES.office).color;
+          evBlocks += `
+            <div class="tg-event" style="top:${top}px; height:${height}px; background:${color};" onclick="event.stopPropagation(); openEditModal('${ev.id}')">
+              <div class="tg-event-title">${ev.status === "done" ? "✓ " : ""}${escapeHtml(ev.title)}</div>
+              <div class="tg-event-time">${ev.start} – ${ev.end}</div>
+            </div>`;
+        });
+        colsHtml += `<div class="tg-col">${slots}${evBlocks}</div>`;
+      });
+
+      return `<div class="time-grid-wrap">${headerHtml}<div class="tg-body" style="grid-template-columns:${colsStyle};">${timesHtml}${colsHtml}</div></div>`;
+    }
+
+    function renderMonthView() {
+      const y = activeDate.getFullYear(), m = activeDate.getMonth();
+      const first = new Date(y, m, 1);
+      const startDay = first.getDay();
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+      const prevDays = new Date(y, m, 0).getDate();
+      const todayStr = fmtDate(new Date());
+      const events = getFilteredEvents();
+
+      let html = `<div class="month-grid">` + DAYS_BN.map(d => `<div class="month-dow">${d}</div>`).join("");
+      const totalCells = Math.ceil((startDay + daysInMonth) / 7) * 7;
+
+      for (let i = 0; i < totalCells; i++) {
+        let cellDate, isOther = false;
+        if (i < startDay) {
+          cellDate = new Date(y, m - 1, prevDays - startDay + i + 1);
+          isOther = true;
+        } else if (i >= startDay + daysInMonth) {
+          cellDate = new Date(y, m + 1, i - (startDay + daysInMonth) + 1);
+          isOther = true;
+        } else {
+          cellDate = new Date(y, m, i - startDay + 1);
+        }
+        const ds = fmtDate(cellDate);
+        const dayEvs = events.filter(e => e.date === ds);
+        const pills = dayEvs.slice(0, 3).map(ev => {
+          const color = (CATEGORIES[ev.cat] || CATEGORIES.office).color;
+          return `<div class="ev-pill ${ev.status === "done" ? "done" : ""}" style="background:${color};" onclick="event.stopPropagation(); openEditModal('${ev.id}')">${ev.start} ${escapeHtml(ev.title)}</div>`;
+        }).join("") + (dayEvs.length > 3 ? `<div style="font-size:0.68rem;color:#64748b;font-weight:700;">+${dayEvs.length - 3} আরও</div>` : "");
+
+        html += `<div class="month-cell ${isOther ? "other" : ""}" onclick="openEventModal('${ds}','10:00')">
+          <div class="cell-date ${ds === todayStr ? "today" : ""}">${cellDate.getDate()}</div>
+          ${pills}
+        </div>`;
+      }
+      return html + `</div>`;
+    }
+
+    function renderFlowView() {
+      const events = getFilteredEvents();
+      if (!events.length) {
+        return `<div class="empty-state"><i class="fas fa-calendar-check" style="font-size:2.2rem; color:#cbd5e1; margin-bottom:0.5rem;"></i><div>কোনো কাজ পাওয়া যায়নি। <strong>"নতুন কাজ যোগ করুন"</strong> বাটনে ক্লিক করে ইনপুট দিন।</div></div>`;
+      }
+      const grouped = {};
+      events.forEach(ev => { (grouped[ev.date] = grouped[ev.date] || []).push(ev); });
+      const stMap = { done: ["সম্পন্ন", "st-done"], progress: ["চলমান", "st-progress"], planned: ["পরিকল্পিত", "st-planned"] };
+
+      return `<div class="flow-wrap">` + Object.keys(grouped).sort().reverse().map(ds => {
+        const [y, m, d] = ds.split("-").map(Number);
+        const dt = new Date(y, m - 1, d);
+        const cards = grouped[ds].map(ev => {
+          const cat = CATEGORIES[ev.cat] || CATEGORIES.office;
+          const [stText, stCls] = stMap[ev.status] || stMap.planned;
+          return `
+            <div class="flow-card" onclick="openEditModal('${ev.id}')">
+              <div class="flow-left">
+                <span class="flow-time-pill" style="background:${cat.color};">${ev.start} – ${ev.end}</span>
+                <div>
+                  <div class="flow-title">${escapeHtml(ev.title)}</div>
+                  <div class="flow-meta">${cat.label}${ev.location ? " • " + escapeHtml(ev.location) : ""}${ev.note ? " — " + escapeHtml(ev.note) : ""}</div>
+                </div>
+              </div>
+              <span class="status-badge ${stCls}">${stText}</span>
+            </div>`;
+        }).join("");
+        return `<div class="flow-day-group"><div class="flow-day-title"><i class="far fa-calendar"></i> ${d} ${MONTHS_BN[m - 1]} ${y} (${DAYS_BN[dt.getDay()]})</div>${cards}</div>`;
+      }).join("") + `</div>`;
+    }
+
+    function renderAll() {
+      renderFilters();
+      renderStats();
+      renderMiniCal();
+
+      const y = activeDate.getFullYear(), m = activeDate.getMonth();
+      const body = document.getElementById("calBody");
+
+      if (currentView === "day") {
+        document.getElementById("periodTitle").textContent = `${activeDate.getDate()} ${MONTHS_BN[m]} ${y}`;
+        body.innerHTML = renderTimeGrid([new Date(activeDate)]);
+      } else if (currentView === "week") {
+        const start = new Date(activeDate);
+        start.setDate(start.getDate() - start.getDay());
+        const days = Array.from({ length: 7 }, (_, i) => {
+          const d = new Date(start);
+          d.setDate(start.getDate() + i);
+          return d;
+        });
+        document.getElementById("periodTitle").textContent = `${days[0].getDate()} ${MONTHS_BN[days[0].getMonth()]} – ${days[6].getDate()} ${MONTHS_BN[days[6].getMonth()]} ${y}`;
+        body.innerHTML = renderTimeGrid(days);
+      } else if (currentView === "month") {
+        document.getElementById("periodTitle").textContent = `${MONTHS_BN[m]} ${y}`;
+        body.innerHTML = renderMonthView();
+      } else {
+        document.getElementById("periodTitle").textContent = "অফিস কাজের ফ্লো (Timeline)";
+        body.innerHTML = renderFlowView();
+      }
+    }
+
+    function openEventModal(dateStr, startTime) {
+      document.getElementById("modalTitle").textContent = "নতুন অফিস কাজ যোগ করুন";
+      document.getElementById("evId").value = "";
+      document.getElementById("evTitle").value = "";
+      document.getElementById("evDate").value = dateStr || fmtDate(activeDate);
+      document.getElementById("evStart").value = startTime || "10:00";
+      const [h, min] = (startTime || "10:00").split(":").map(Number);
+      document.getElementById("evEnd").value = `${String(Math.min(23, h + 1)).padStart(2, "0")}:${String(min).padStart(2, "0")}`;
+      document.getElementById("evCat").value = "inspection";
+      document.getElementById("evStatus").value = "done";
+      document.getElementById("evLocation").value = "";
+      document.getElementById("evNote").value = "";
+      document.getElementById("btnDeleteEv").style.display = "none";
+      document.getElementById("eventModal").classList.add("open");
+    }
+
+    function openEditModal(id) {
+      const ev = loadEvents().find(e => e.id === id);
+      if (!ev) return;
+      document.getElementById("modalTitle").textContent = "কাজের তথ্য সম্পাদনা";
+      document.getElementById("evId").value = ev.id;
+      document.getElementById("evTitle").value = ev.title;
+      document.getElementById("evDate").value = ev.date;
+      document.getElementById("evStart").value = ev.start;
+      document.getElementById("evEnd").value = ev.end;
+      document.getElementById("evCat").value = ev.cat;
+      document.getElementById("evStatus").value = ev.status;
+      document.getElementById("evLocation").value = ev.location || "";
+      document.getElementById("evNote").value = ev.note || "";
+      document.getElementById("btnDeleteEv").style.display = "inline-flex";
+      document.getElementById("eventModal").classList.add("open");
+    }
+
+    function closeEventModal() {
+      document.getElementById("eventModal").classList.remove("open");
+    }
+
+    function saveEvent(e) {
+      e.preventDefault();
+      const id = document.getElementById("evId").value;
+      const item = {
+        id: id || "ev_" + Date.now(),
+        title: document.getElementById("evTitle").value.trim(),
+        date: document.getElementById("evDate").value,
+        start: document.getElementById("evStart").value,
+        end: document.getElementById("evEnd").value,
+        cat: document.getElementById("evCat").value,
+        status: document.getElementById("evStatus").value,
+        location: document.getElementById("evLocation").value.trim(),
+        note: document.getElementById("evNote").value.trim()
+      };
+      let list = loadEvents();
+      if (id) list = list.map(x => x.id === id ? item : x);
+      else list.push(item);
+      saveEvents(list);
+      closeEventModal();
+      renderAll();
+    }
+
+    function deleteCurrentEvent() {
+      const id = document.getElementById("evId").value;
+      if (!id || !confirm("এই কাজটি তালিকা থেকে মুছে ফেলতে চান?")) return;
+      saveEvents(loadEvents().filter(x => x.id !== id));
+      closeEventModal();
+      renderAll();
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(loadEvents(), null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `ei-calendar-backup-${fmtDate(new Date())}.json`;
+      a.click();
+    }
+
+    function importBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (Array.isArray(data)) {
+            saveEvents(data);
+            renderAll();
+            alert("ব্যাকআপ সফলভাবে রিস্টোর হয়েছে!");
+          }
+        } catch (err) {
+          alert("সঠিক JSON ব্যাকআপ ফাইল নির্বাচন করুন।");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
