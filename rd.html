@@ -605,7 +605,7 @@
 
     function extractYoutubeId(url) {
       if (!url) return null;
-      const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      const m = url.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
       return m ? m[1] : null;
     }
 
@@ -640,7 +640,7 @@
 
     function saveItems(list) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-      syncRdToCloud(list);
+      return syncRdToCloud(list);
     }
 
     function setCloudStatus(text) {
@@ -649,7 +649,7 @@
     }
 
     async function syncRdToCloud(list) {
-      if (location.protocol === "file:") return;
+      if (location.protocol === "file:") return true;
       setCloudStatus("সেভ হচ্ছে...");
       try {
         const res = await fetch("/api/store?key=rd", {
@@ -657,9 +657,15 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ items: list })
         });
-        setCloudStatus(res.ok ? "Vercel ক্লাউড ✓" : "লোকাল সেভ (অফলাইন)");
+        if (res.ok) {
+          setCloudStatus("Vercel ক্লাউড ✓");
+          return true;
+        }
+        setCloudStatus("ক্লাউড সেভ ব্যর্থ!");
+        return false;
       } catch (e) {
         setCloudStatus("লোকাল সেভ (অফলাইন)");
+        return false;
       }
     }
 
@@ -669,7 +675,7 @@
         return;
       }
       try {
-        const res = await fetch("/api/store?key=rd", { cache: "no-store" });
+        const res = await fetch(`/api/store?key=rd&_t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) return;
         const data = await res.json();
         if (Array.isArray(data.items)) {
@@ -777,7 +783,7 @@
       document.getElementById("formModal").classList.add("open");
     }
 
-    function saveItem(e) {
+    async function saveItem(e) {
       e.preventDefault();
       const id = document.getElementById("itemId").value;
       const type = document.getElementById("itemType").value;
@@ -800,15 +806,19 @@
       let list = loadItems();
       if (id) list = list.map(x => x.id === id ? item : x);
       else list.unshift(item);
-      saveItems(list);
+
+      const saveBtn = e.target.querySelector(".btn-save");
+      if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = "সেভ হচ্ছে..."; }
+      await saveItems(list);
+      if (saveBtn) { saveBtn.disabled = false; saveBtn.innerHTML = '<i class="fas fa-check"></i> সেভ করুন'; }
       closeModal("formModal");
       renderCards();
     }
 
-    function deleteCurrentItem() {
+    async function deleteCurrentItem() {
       const id = document.getElementById("itemId").value;
       if (!id || !confirm("এই কন্টেন্টটি মুছে ফেলতে চান?")) return;
-      saveItems(loadItems().filter(x => x.id !== id));
+      await saveItems(loadItems().filter(x => x.id !== id));
       closeModal("formModal");
       renderCards();
     }

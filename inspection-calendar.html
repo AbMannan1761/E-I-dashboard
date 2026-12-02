@@ -909,7 +909,7 @@
 
     function saveEvents(list) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-      syncEventsToCloud(list);
+      return syncEventsToCloud(list);
     }
 
     function setCloudStatus(text) {
@@ -918,7 +918,7 @@
     }
 
     async function syncEventsToCloud(list) {
-      if (location.protocol === "file:") return;
+      if (location.protocol === "file:") return true;
       setCloudStatus("সেভ হচ্ছে...");
       try {
         const res = await fetch("/api/store?key=calendar", {
@@ -926,9 +926,15 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ items: list })
         });
-        setCloudStatus(res.ok ? "Vercel ক্লাউড ✓" : "লোকাল সেভ (অফলাইন)");
+        if (res.ok) {
+          setCloudStatus("Vercel ক্লাউড ✓");
+          return true;
+        }
+        setCloudStatus("ক্লাউড সেভ ব্যর্থ!");
+        return false;
       } catch (e) {
         setCloudStatus("লোকাল সেভ (অফলাইন)");
+        return false;
       }
     }
 
@@ -938,7 +944,7 @@
         return;
       }
       try {
-        const res = await fetch("/api/store?key=calendar", { cache: "no-store" });
+        const res = await fetch(`/api/store?key=calendar&_t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) return;
         const data = await res.json();
         if (Array.isArray(data.items)) {
@@ -1227,7 +1233,7 @@
       document.getElementById("eventModal").classList.remove("open");
     }
 
-    function saveEvent(e) {
+    async function saveEvent(e) {
       e.preventDefault();
       const id = document.getElementById("evId").value;
       const item = {
@@ -1244,15 +1250,18 @@
       let list = loadEvents();
       if (id) list = list.map(x => x.id === id ? item : x);
       else list.push(item);
-      saveEvents(list);
+      const saveBtn = e.target.querySelector(".btn-save");
+      if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = "সেভ হচ্ছে..."; }
+      await saveEvents(list);
+      if (saveBtn) { saveBtn.disabled = false; saveBtn.innerHTML = '<i class="fas fa-check"></i> সেভ করুন'; }
       closeEventModal();
       renderAll();
     }
 
-    function deleteCurrentEvent() {
+    async function deleteCurrentEvent() {
       const id = document.getElementById("evId").value;
       if (!id || !confirm("এই কাজটি তালিকা থেকে মুছে ফেলতে চান?")) return;
-      saveEvents(loadEvents().filter(x => x.id !== id));
+      await saveEvents(loadEvents().filter(x => x.id !== id));
       closeEventModal();
       renderAll();
     }
