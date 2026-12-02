@@ -820,7 +820,13 @@
       const ytId = item.type === "video" ? extractYoutubeId(item.url) : null;
       let html = "";
       if (ytId) {
-        html += `<div class="player-wrap"><iframe src="https://www.youtube.com/embed/${ytId}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;
+        if (location.protocol === "file:") {
+          html += `<div style="background:#fffbeb; border:1px solid #fde68a; color:#92400e; padding:10px 12px; border-radius:8px; font-size:0.82rem;">
+            ℹ️ লোকাল ফাইল (<code>file:///</code>) থেকে YouTube এমবেড Error 153 দেখাতে পারে। লাইভ সাইট (<a href="https://ei-btrc.vercel.app/rd.html" target="_blank" style="color:#4f46e5;font-weight:700;">ei-btrc.vercel.app/rd.html</a>) থেকে প্লে করুন অথবা নিচের বাটনে ক্লিক করুন।
+          </div>`;
+        }
+        html += `<div class="player-wrap"><iframe src="https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>`;
+        html += `<div style="display:flex; justify-content:flex-end;"><a href="https://www.youtube.com/watch?v=${ytId}" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:6px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca; padding:6px 12px; border-radius:8px; font-size:0.8rem; font-weight:700; text-decoration:none;"><i class="fab fa-youtube"></i> সরাসরি YouTube-এ দেখুন</a></div>`;
       } else if (item.url) {
         html += `<div><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" style="color:#4f46e5;font-weight:700;"><i class="fas fa-external-link-alt"></i> রেফারেন্স লিংক খুলুন</a></div>`;
       }
