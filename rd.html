@@ -508,7 +508,10 @@
           <span>Research &amp; Development • BTRC E&amp;I Directorate</span>
         </div>
       </a>
-      <a href="index.html" class="btn-home"><i class="fas fa-arrow-left"></i> হোমে ফিরুন</a>
+      <div style="display:flex; align-items:center; gap:0.6rem;">
+        <span id="cloudStatus" style="font-size:0.75rem; background:rgba(255,255,255,0.14); padding:5px 10px; border-radius:999px; border:1px solid rgba(255,255,255,0.25);">ক্লাউড: সংযুক্ত</span>
+        <a href="index.html" class="btn-home"><i class="fas fa-arrow-left"></i> হোমে ফিরুন</a>
+      </div>
     </div>
   </header>
 
@@ -637,6 +640,48 @@
 
     function saveItems(list) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      syncRdToCloud(list);
+    }
+
+    function setCloudStatus(text) {
+      const el = document.getElementById("cloudStatus");
+      if (el) el.textContent = text;
+    }
+
+    async function syncRdToCloud(list) {
+      if (location.protocol === "file:") return;
+      setCloudStatus("সেভ হচ্ছে...");
+      try {
+        const res = await fetch("/api/store?key=rd", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ items: list })
+        });
+        setCloudStatus(res.ok ? "Vercel ক্লাউড ✓" : "লোকাল সেভ (অফলাইন)");
+      } catch (e) {
+        setCloudStatus("লোকাল সেভ (অফলাইন)");
+      }
+    }
+
+    async function loadRdFromCloud() {
+      if (location.protocol === "file:") {
+        setCloudStatus("লোকাল মোড");
+        return;
+      }
+      try {
+        const res = await fetch("/api/store?key=rd", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data.items)) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data.items));
+          renderCards();
+          setCloudStatus("Vercel ক্লাউড ✓");
+        } else if (data.items === null) {
+          await syncRdToCloud(loadItems());
+        }
+      } catch (e) {
+        setCloudStatus("লোকাল সেভ");
+      }
     }
 
     function setTypeFilter(t) {
@@ -825,6 +870,7 @@
     }
 
     renderCards();
+    loadRdFromCloud();
   </script>
 </body>
 </html>

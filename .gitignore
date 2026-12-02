@@ -1,0 +1,7 @@
+node_modules/
+.env*
+.vercel/
+*.apk
+*.docx
+note/
+index_full.html

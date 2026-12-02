@@ -729,6 +729,7 @@
         </div>
       </a>
       <div class="header-actions">
+        <span id="cloudStatus" style="font-size:0.75rem; background:rgba(255,255,255,0.14); padding:5px 10px; border-radius:999px; border:1px solid rgba(255,255,255,0.25);">ক্লাউড: সংযুক্ত</span>
         <a href="index.html" class="btn-home"><i class="fas fa-arrow-left"></i> হোমে ফিরুন</a>
       </div>
     </div>
@@ -908,6 +909,48 @@
 
     function saveEvents(list) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      syncEventsToCloud(list);
+    }
+
+    function setCloudStatus(text) {
+      const el = document.getElementById("cloudStatus");
+      if (el) el.textContent = text;
+    }
+
+    async function syncEventsToCloud(list) {
+      if (location.protocol === "file:") return;
+      setCloudStatus("সেভ হচ্ছে...");
+      try {
+        const res = await fetch("/api/store?key=calendar", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ items: list })
+        });
+        setCloudStatus(res.ok ? "Vercel ক্লাউড ✓" : "লোকাল সেভ (অফলাইন)");
+      } catch (e) {
+        setCloudStatus("লোকাল সেভ (অফলাইন)");
+      }
+    }
+
+    async function loadEventsFromCloud() {
+      if (location.protocol === "file:") {
+        setCloudStatus("লোকাল মোড");
+        return;
+      }
+      try {
+        const res = await fetch("/api/store?key=calendar", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data.items)) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data.items));
+          renderAll();
+          setCloudStatus("Vercel ক্লাউড ✓");
+        } else if (data.items === null) {
+          await syncEventsToCloud(loadEvents());
+        }
+      } catch (e) {
+        setCloudStatus("লোকাল সেভ");
+      }
     }
 
     function getFilteredEvents() {
@@ -1246,6 +1289,7 @@
     }
 
     renderAll();
+    loadEventsFromCloud();
   </script>
 </body>
 </html>

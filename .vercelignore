@@ -1,0 +1,7 @@
+*.apk
+*.docx
+note/
+index_full.html
+.git/
+node_modules/
+.env*
